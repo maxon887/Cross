@@ -22,9 +22,6 @@
     <Filter Include="Cross\Libs">
       <UniqueIdentifier>{0a91abce-0279-48f7-9128-742707d932e7}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Cross\Libs\SOIL">
-      <UniqueIdentifier>{a503569c-198a-4511-93b8-b179bc221b54}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Cross\Libs\TinyXML">
       <UniqueIdentifier>{143e55bb-db46-48b5-9f3e-51e7afb79a53}</UniqueIdentifier>
     </Filter>
@@ -69,9 +66,6 @@
     </Filter>
     <Filter Include="Cross\Base">
       <UniqueIdentifier>{9e89bb99-8372-40d8-9754-ab50c04cbc8a}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Demo\Shooter">
-      <UniqueIdentifier>{ba47450a-a148-4f4e-bc22-9475b24fef05}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -134,15 +128,6 @@
     </ClCompile>
     <ClCompile Include="..\..\..\Sources\Internals\MemoryManager.cpp">
       <Filter>Cross\Internals</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\..\Sources\Libs\SOIL\image_helper.c">
-      <Filter>Cross\Libs\SOIL</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\..\Sources\Libs\SOIL\SOIL.c">
-      <Filter>Cross\Libs\SOIL</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\..\Sources\Libs\SOIL\stb_image_aug.c">
-      <Filter>Cross\Libs\SOIL</Filter>
     </ClCompile>
     <ClCompile Include="..\..\..\Sources\Math\All.cpp">
       <Filter>Cross\Math</Filter>
@@ -363,12 +348,6 @@
     <ClCompile Include="..\..\Sources\Tests\AutoTests.cpp">
       <Filter>Demo\Tests</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\Sources\Shooter\Shooter.cpp">
-      <Filter>Demo\Shooter</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\..\Sources\Platform\CrossGLFW.cpp">
-      <Filter>Cross\Platform</Filter>
-    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\Sources\Demo.h">
@@ -437,24 +416,6 @@
     </ClInclude>
     <ClInclude Include="..\..\..\Sources\Internals\MemoryManager.h">
       <Filter>Cross\Internals</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\..\Sources\Libs\SOIL\image_DXT.h">
-      <Filter>Cross\Libs\SOIL</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\..\Sources\Libs\SOIL\image_helper.h">
-      <Filter>Cross\Libs\SOIL</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\..\Sources\Libs\SOIL\SOIL.h">
-      <Filter>Cross\Libs\SOIL</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\..\Sources\Libs\SOIL\stb_image_aug.h">
-      <Filter>Cross\Libs\SOIL</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\..\Sources\Libs\SOIL\stbi_DDS_aug.h">
-      <Filter>Cross\Libs\SOIL</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\..\Sources\Libs\SOIL\stbi_DDS_aug_c.h">
-      <Filter>Cross\Libs\SOIL</Filter>
     </ClInclude>
     <ClInclude Include="..\..\..\Sources\Math\All.h">
       <Filter>Cross\Math</Filter>
@@ -689,9 +650,6 @@
     </ClInclude>
     <ClInclude Include="..\..\Sources\Tests\AutoTests.h">
       <Filter>Demo\Tests</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\Sources\Shooter\Shooter.h">
-      <Filter>Demo\Shooter</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

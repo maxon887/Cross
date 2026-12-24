@@ -126,10 +126,10 @@
       <AdditionalDependencies>Binaries/x86/fmod_vc.lib;Binaries/x86/assimp.lib;Binaries/x86/libEGL.lib;Binaries/x86/libGLESv2.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <PostBuildEvent>
-      <Command>xcopy "$(ProjectDir)Binaries\x86\assimp.dll" "$(ProjectDir)\$(Platform)\DebugGLES\" /D
-xcopy "$(ProjectDir)Binaries\x86\fmod.dll" "$(ProjectDir)\$(Platform)\DebugGLES\" /D
-xcopy "$(ProjectDir)Binaries\x86\libGLESv2.dll" "$(ProjectDir)\$(Platform)\DebugGLES\" /D
-xcopy "$(ProjectDir)Binaries\x86\libEGL.dll" "$(ProjectDir)\$(Platform)\DebugGLES\" /D</Command>
+      <Command>xcopy "$(ProjectDir)Binaries\x86\assimp.dll" "$(ProjectDir)\$(Platform)\DebugGLES\" /D /Y
+xcopy "$(ProjectDir)Binaries\x86\fmod.dll" "$(ProjectDir)\$(Platform)\DebugGLES\" /D /Y
+xcopy "$(ProjectDir)Binaries\x86\libGLESv2.dll" "$(ProjectDir)\$(Platform)\DebugGLES\" /D /Y
+xcopy "$(ProjectDir)Binaries\x86\libEGL.dll" "$(ProjectDir)\$(Platform)\DebugGLES\" /D /Y</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='DebugGLES|x64'">
@@ -148,10 +148,10 @@ xcopy "$(ProjectDir)Binaries\x86\libEGL.dll" "$(ProjectDir)\$(Platform)\DebugGLE
       <AdditionalDependencies>Binaries\x64\fmod_vc.lib;Binaries\x64\assimp.lib;Binaries\x64\libEGL.lib;Binaries\x64\libGLESv2.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <PostBuildEvent>
-      <Command>xcopy "$(ProjectDir)Binaries\x64\assimp.dll" "$(ProjectDir)DebugGLES\" /D
-xcopy "$(ProjectDir)Binaries\x64\fmod.dll" "$(ProjectDir)DebugGLES\" /D
-xcopy "$(ProjectDir)Binaries\x64\libGLESv2.dll" "$(ProjectDir)DebugGLES\" /D
-xcopy "$(ProjectDir)Binaries\x64\libEGL.dll" "$(ProjectDir)DebugGLES\" /D</Command>
+      <Command>xcopy "$(ProjectDir)Binaries\x64\assimp.dll" "$(ProjectDir)DebugGLES\" /D /Y
+xcopy "$(ProjectDir)Binaries\x64\fmod.dll" "$(ProjectDir)DebugGLES\" /D /Y
+xcopy "$(ProjectDir)Binaries\x64\libGLESv2.dll" "$(ProjectDir)DebugGLES\" /D /Y
+xcopy "$(ProjectDir)Binaries\x64\libEGL.dll" "$(ProjectDir)DebugGLES\" /D /Y</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='DebugOpenGL|Win32'">
@@ -170,9 +170,9 @@ xcopy "$(ProjectDir)Binaries\x64\libEGL.dll" "$(ProjectDir)DebugGLES\" /D</Comma
       <AdditionalDependencies>Binaries/x86/fmod_vc.lib;Binaries/x86/assimp.lib;Binaries/x86/glew32.lib;opengl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <PostBuildEvent>
-      <Command>xcopy "$(ProjectDir)Binaries\x86\glew32.dll" "$(ProjectDir)\$(Platform)\DebugOpenGL\" /D
-xcopy "$(ProjectDir)Binaries\x86\assimp.dll" "$(ProjectDir)\$(Platform)\DebugOpenGL\" /D
-xcopy "$(ProjectDir)Binaries\x86\fmod.dll" "$(ProjectDir)\$(Platform)\DebugOpenGL\" /D</Command>
+      <Command>xcopy "$(ProjectDir)Binaries\x86\glew32.dll" "$(ProjectDir)\$(Platform)\DebugOpenGL\" /D /Y
+xcopy "$(ProjectDir)Binaries\x86\assimp.dll" "$(ProjectDir)\$(Platform)\DebugOpenGL\" /D /Y
+xcopy "$(ProjectDir)Binaries\x86\fmod.dll" "$(ProjectDir)\$(Platform)\DebugOpenGL\" /D /Y</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='DebugOpenGL|x64'">
@@ -191,10 +191,10 @@ xcopy "$(ProjectDir)Binaries\x86\fmod.dll" "$(ProjectDir)\$(Platform)\DebugOpenG
       <AdditionalDependencies>Binaries\x64\fmod_vc.lib;Binaries\x64\assimp.lib;Binaries\x64\glew32.lib;opengl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <PostBuildEvent>
-      <Command>xcopy "$(ProjectDir)Binaries\x64\glew32.dll" "$(ProjectDir)DebugOpenGL\" /D
-xcopy "$(ProjectDir)Binaries\x64\assimp.dll" "$(ProjectDir)DebugOpenGL\" /D
-xcopy "$(ProjectDir)Binaries\x64\fmod.dll" "$(ProjectDir)DebugOpenGL\" /D
-xcopy "$(ProjectDir)Binaries\x64\glfw3.dll" "$(ProjectDir)DebugOpenGL\" /D</Command>
+      <Command>xcopy "$(ProjectDir)Binaries\x64\glew32.dll" "$(ProjectDir)DebugOpenGL\" /D /Y
+xcopy "$(ProjectDir)Binaries\x64\assimp.dll" "$(ProjectDir)DebugOpenGL\" /D /Y
+xcopy "$(ProjectDir)Binaries\x64\fmod.dll" "$(ProjectDir)DebugOpenGL\" /D /Y
+xcopy "$(ProjectDir)Binaries\x64\glfw3.dll" "$(ProjectDir)DebugOpenGL\" /D /Y</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
@@ -217,9 +217,9 @@ xcopy "$(ProjectDir)Binaries\x64\glfw3.dll" "$(ProjectDir)DebugOpenGL\" /D</Comm
       <AdditionalDependencies>Binaries/x86/fmod_vc.lib;Binaries/x86/assimp.lib;Binaries/x86/glew32.lib;opengl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <PostBuildEvent>
-      <Command>xcopy "$(ProjectDir)Binaries\x86\glew32.dll" "$(ProjectDir)\$(Platform)\Release\" /D
-xcopy "$(ProjectDir)Binaries\x86\assimp.dll" "$(ProjectDir)\$(Platform)\Release\" /D
-xcopy "$(ProjectDir)Binaries\x86\fmod.dll" "$(ProjectDir)\$(Platform)\Release\" /D</Command>
+      <Command>xcopy "$(ProjectDir)Binaries\x86\glew32.dll" "$(ProjectDir)\$(Platform)\Release\" /D /Y
+xcopy "$(ProjectDir)Binaries\x86\assimp.dll" "$(ProjectDir)\$(Platform)\Release\" /D /Y
+xcopy "$(ProjectDir)Binaries\x86\fmod.dll" "$(ProjectDir)\$(Platform)\Release\" /D /Y</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -242,9 +242,9 @@ xcopy "$(ProjectDir)Binaries\x86\fmod.dll" "$(ProjectDir)\$(Platform)\Release\" 
       <AdditionalDependencies>Binaries/x64/fmod_vc.lib;Binaries/x64/assimp.lib;Binaries/x64/glew32.lib;opengl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <PostBuildEvent>
-      <Command>xcopy "$(ProjectDir)Binaries\x64\glew32.dll" "$(ProjectDir)Release\" /D
-xcopy "$(ProjectDir)Binaries\x64\assimp.dll" "$(ProjectDir)Release\" /D
-xcopy "$(ProjectDir)Binaries\x64\fmod.dll" "$(ProjectDir)Release\" /D</Command>
+      <Command>xcopy "$(ProjectDir)Binaries\x64\glew32.dll" "$(ProjectDir)Release\" /D /Y
+xcopy "$(ProjectDir)Binaries\x64\assimp.dll" "$(ProjectDir)Release\" /D /Y
+xcopy "$(ProjectDir)Binaries\x64\fmod.dll" "$(ProjectDir)Release\" /D /Y</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
@@ -273,9 +273,6 @@ xcopy "$(ProjectDir)Binaries\x64\fmod.dll" "$(ProjectDir)Release\" /D</Command>
     <ClCompile Include="..\..\..\Sources\Internals\Audio.cpp" />
     <ClCompile Include="..\..\..\Sources\Internals\GraphicsGL.cpp" />
     <ClCompile Include="..\..\..\Sources\Internals\MemoryManager.cpp" />
-    <ClCompile Include="..\..\..\Sources\Libs\SOIL\image_helper.c" />
-    <ClCompile Include="..\..\..\Sources\Libs\SOIL\SOIL.c" />
-    <ClCompile Include="..\..\..\Sources\Libs\SOIL\stb_image_aug.c" />
     <ClCompile Include="..\..\..\Sources\Libs\TinyXML2\tinyxml2.cpp" />
     <ClCompile Include="..\..\..\Sources\Math\All.cpp" />
     <ClCompile Include="..\..\..\Sources\Math\Matrix.cpp" />
@@ -317,7 +314,6 @@ xcopy "$(ProjectDir)Binaries\x64\fmod.dll" "$(ProjectDir)Release\" /D</Command>
     <ClCompile Include="..\..\Sources\Scenes\Misc\SkyboxScene.cpp" />
     <ClCompile Include="..\..\Sources\Scenes\Misc\TransparencyScene.cpp" />
     <ClCompile Include="..\..\Sources\Scenes\Simple\TriangleScene.cpp" />
-    <ClCompile Include="..\..\Sources\Shooter\Shooter.cpp" />
     <ClCompile Include="..\..\Sources\Tests\ArrayTest.cpp" />
     <ClCompile Include="..\..\Sources\Tests\AutoTests.cpp" />
     <ClCompile Include="..\..\Sources\Tests\StringTest.cpp" />
@@ -379,12 +375,6 @@ xcopy "$(ProjectDir)Binaries\x64\fmod.dll" "$(ProjectDir)Release\" /D</Command>
     <ClInclude Include="..\..\..\Sources\Internals\Audio.h" />
     <ClInclude Include="..\..\..\Sources\Internals\GraphicsGL.h" />
     <ClInclude Include="..\..\..\Sources\Internals\MemoryManager.h" />
-    <ClInclude Include="..\..\..\Sources\Libs\SOIL\image_DXT.h" />
-    <ClInclude Include="..\..\..\Sources\Libs\SOIL\image_helper.h" />
-    <ClInclude Include="..\..\..\Sources\Libs\SOIL\SOIL.h" />
-    <ClInclude Include="..\..\..\Sources\Libs\SOIL\stbi_DDS_aug.h" />
-    <ClInclude Include="..\..\..\Sources\Libs\SOIL\stbi_DDS_aug_c.h" />
-    <ClInclude Include="..\..\..\Sources\Libs\SOIL\stb_image_aug.h" />
     <ClInclude Include="..\..\..\Sources\Libs\TinyXML2\tinyxml2.h" />
     <ClInclude Include="..\..\..\Sources\Math\All.h" />
     <ClInclude Include="..\..\..\Sources\Math\Matrix.h" />
@@ -426,7 +416,6 @@ xcopy "$(ProjectDir)Binaries\x64\fmod.dll" "$(ProjectDir)Release\" /D</Command>
     <ClInclude Include="..\..\Sources\Scenes\Misc\SkyboxScene.h" />
     <ClInclude Include="..\..\Sources\Scenes\Misc\TransparencyScene.h" />
     <ClInclude Include="..\..\Sources\Scenes\Simple\TriangleScene.h" />
-    <ClInclude Include="..\..\Sources\Shooter\Shooter.h" />
     <ClInclude Include="..\..\Sources\Tests\ArrayTest.h" />
     <ClInclude Include="..\..\Sources\Tests\AutoTests.h" />
     <ClInclude Include="..\..\Sources\Tests\StringTest.h" />
