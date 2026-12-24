@@ -1,0 +1,3 @@
+<Material shader="Engine/Shaders/Texture.sha">
+  <Property name="Texture" value="//Synty/PolygonApocalypse/Textures/Misc/Wire_01_Alpha.tga" />
+</Material>

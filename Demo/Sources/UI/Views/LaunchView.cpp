@@ -48,6 +48,10 @@ void LaunchView::PreUpdate() {
 
 void LaunchView::Update(float sec) {
 	if(ImGui::CollapsingHeader("Scenes", ImGuiTreeNodeFlags_DefaultOpen)) {
+		if(ImGui::MenuButton("Demo City")) {
+			const String filename = "Synty/PolygonApocalypse/Scenes/Demo_City_Universal_RenderPipeline.scn";
+			CROSS_ASSERT(demo->LoadScene(filename), "Can not load scene(#)", filename);
+		}
 		if(ImGui::MenuButton("Apocalypse Scene")) {
 			const String filename = "Scenes/ApocalypticCity/ApocalypticCity.scn";
 			CROSS_ASSERT(demo->LoadScene(filename), "Can not load scene(#)", filename);

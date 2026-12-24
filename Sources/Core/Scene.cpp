@@ -255,6 +255,7 @@ void Scene::SetAmbientColor(const Color& color) {
 
 bool Scene::LoadEntity(Entity* parent, XMLElement* objectXML) {
 	const char* name = objectXML->Attribute("name");
+	os->LogIt("Loading Entity: #", name);
 	CROSS_RETURN(name, false, "Attribute 'name' not contain in Entity node");
 	Entity* entity = CREATE Entity(name);
 	parent->AddChild(entity);
