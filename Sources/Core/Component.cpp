@@ -44,15 +44,15 @@ bool Component::IsEnabled() const {
 
 void Component::Enable() {
 	enabled = true;
-	SetActive();
+	TryActivateComponent();
 }
 
 void Component::Disable() {
+	TryDeactivateComponent();
 	enabled = false;
-	Deactivate();
 }
 
-void Component::SetActive() {
+void Component::TryActivateComponent() {
 	if(!enabled) {
 		return;
 	}
@@ -68,8 +68,10 @@ void Component::SetActive() {
 	CROSS_ASSERT(enabled, "Can not Activate Component '#'", GetName())
 }
 
-void Component::SetInactive() {
-	Deactivate();
+void Component::TryDeactivateComponent() {
+	if(enabled) {
+		Deactivate();
+	}
 }
 
 String Component::GetName() const {

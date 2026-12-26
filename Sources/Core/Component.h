@@ -16,12 +16,6 @@ public:
 	Component(String name);
 	virtual ~Component() = default;
 
-	/* Will be called once at the first Activation. At this time we already have a Scene (unlike in constructor) */
-	virtual bool Initialize() { return true; }
-	/* Activation happens every time this component being enabled while on active Scene */
-	virtual bool Activate() { return true; }
-	/* Opposite to Activate. If any of 3 condition not met Deactivate will be called */
-	virtual void Deactivate() { }
 	/* Will be called every game cycle. WARNING! Components update order unpredictable */
 	virtual void Update(float sec) { }
 
@@ -56,8 +50,16 @@ engineonly:
 	Entity* entity		= nullptr;
 	Array<BaseProperty*> properties;
 
-	void SetActive();
-	void SetInactive();
+	void TryActivateComponent();
+	void TryDeactivateComponent();
+
+protected:
+	/* Will be called once at the first Activation. At this time we already have a Scene (unlike in constructor) */
+	virtual bool Initialize() { return true; }
+	/* Activation happens every time this component being enabled while on active Scene */
+	virtual bool Activate() { return true; }
+	/* Opposite to Activate. If any of 3 condition not met Deactivate will be called */
+	virtual void Deactivate() { }
 
 private:
 	bool initialized	= false;

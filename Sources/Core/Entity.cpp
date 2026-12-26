@@ -171,7 +171,7 @@ void Entity::AddedOnScene() {
 	on_scene = true;
 
 	for(const auto& [ID, component] : components) {
-		component->SetActive();
+		component->TryActivateComponent();
 	}
 
 	for(Entity* c : children) {
@@ -184,7 +184,7 @@ void Entity::RemovedFromScene() {
 	on_scene = false;
 
 	for(const auto& [ID, component] : components) {
-		component->SetInactive();
+		component->TryDeactivateComponent();
 	}
 
 	for(Entity* c : children) {
