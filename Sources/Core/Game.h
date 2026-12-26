@@ -61,7 +61,7 @@ protected:
 	U64 run_time							= 0;
 	bool suspended							= false;
 
-	void LoadNextScreen();
+	virtual void LoadNextScreen();
 };
 
 }

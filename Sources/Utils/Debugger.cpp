@@ -23,6 +23,7 @@ void Debugger::SetTimeCheck() {
 }
 
 float Debugger::GetTimeCheck() {
+	CROSS_RETURN(time_checks.Size() > 0, FLT_MAX, "Debugger doesn't contains time checks");
 	U64 now = os->GetTime();
 	U64 checkTime = time_checks.Last();
 	time_checks.RemoveLast();

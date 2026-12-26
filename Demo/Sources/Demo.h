@@ -39,6 +39,9 @@ public:
 	MenuBar* GetMenuBar();
 	AutoTests* GetAutoTests();
 
+protected:
+	void LoadNextScreen() override;
+
 private:
 	static const int MaxInputActions = 5;
 	static const char* GetClipboardString(ImGuiContext* context);
@@ -53,6 +56,7 @@ private:
 	String imgui_filename		= "imgui.ini";
 	U32 vertex_buffer			= 0;
 	U32 index_buffer			= 0;
+	U64 scene_loaded_start		= 0;
 
 	Vector2D action_pos			= Vector2D(0.f, 0.f);
 	Array<bool> actions_down 	= Array<bool>(MaxInputActions, false);

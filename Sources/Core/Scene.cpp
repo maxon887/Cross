@@ -53,6 +53,8 @@ void Scene::Stop() {
 }
 
 bool Scene::Load(const String& filename) {
+	U64 startTime = os->GetTime();
+
 	File* xmlFile = os->LoadAssetFile(filename);
 	CROSS_RETURN(xmlFile, false, "Can not load scene xml file");
 	XMLDocument doc;
@@ -82,6 +84,8 @@ bool Scene::Load(const String& filename) {
 		}
 	}
 
+	float loadTime = (float)(os->GetTime() - startTime) / 1000.f;
+	os->LogIt("\tScene::Load finished in #ms", String(loadTime, "%0.1f", 10));
 	return true;
 }
 
@@ -255,7 +259,6 @@ void Scene::SetAmbientColor(const Color& color) {
 
 bool Scene::LoadEntity(Entity* parent, XMLElement* objectXML) {
 	const char* name = objectXML->Attribute("name");
-	os->LogIt("Loading Entity: #", name);
 	CROSS_RETURN(name, false, "Attribute 'name' not contain in Entity node");
 	Entity* entity = CREATE Entity(name);
 	parent->AddChild(entity);

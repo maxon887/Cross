@@ -5,7 +5,6 @@
 #include "File.h"
 #include "VertexBuffer.h"
 #include "Transform.h"
-#include "Utils/Debugger.h"
 
 #include "Libs/assimp/Importer.hpp"
 #include "Libs/assimp/scene.h"
@@ -36,7 +35,6 @@ bool Model::Load(const String& filename, bool calcTangents, bool initializeVideo
 
 bool Model::Load(const String& inFilename, bool calcTangents, bool initializeVideoData, bool bakePivotsAndAxes) {
 	CROSS_RETURN(os->IsAssetFileExists(inFilename), false, "Model file doesn't exists:\n#", inFilename);
-	Debugger::Instance()->SetTimeCheck();
 	filename = inFilename;
 	initialize_video = initializeVideoData;
 	bake_pivots_and_axes = bakePivotsAndAxes;
@@ -46,10 +44,6 @@ bool Model::Load(const String& inFilename, bool calcTangents, bool initializeVid
 	CROSS_RETURN(file, false, "Can not load model file: #", inFilename);
 	bool result = ProcessScene(root, file, calcTangents, filename);
 	delete file;
-
-	float loadTime = Debugger::Instance()->GetTimeCheck();
-	os->LogIt("Model(#) loaded in #ms", filename, String(loadTime, "%0.1f", 12));
-
 	return result;
 }
 

@@ -391,11 +391,13 @@ void Demo::ToMain() {
 }
 
 bool Demo::LoadScene(const String &filename) {
+	scene_loaded_start = os->GetTime();
 	DemoScene* scene = CREATE DemoScene();
 	if(scene->Load(filename)) {
 		game->SetScreen(scene);
 		return true;
 	} else {
+		scene_loaded_start = 0;
 		delete scene;
 		return false;
 	}
@@ -411,6 +413,15 @@ MenuBar* Demo::GetMenuBar() {
 
 AutoTests* Demo::GetAutoTests() {
 	return auto_tests;
+}
+
+void Demo::LoadNextScreen() {
+	Game::LoadNextScreen();
+	if(scene_loaded_start > 0) {
+		float sceneLoadedTime = (os->GetTime() - scene_loaded_start) / 1000.f;
+		scene_loaded_start = 0;
+		os->LogIt("\tScreen(#) loaded in #ms", current_screen == nullptr ? "" : current_screen->GetName(), String(sceneLoadedTime, "%0.1f", 10));
+	}
 }
 
 bool Demo::CreateUIShaders() {
