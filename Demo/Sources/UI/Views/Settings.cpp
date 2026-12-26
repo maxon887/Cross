@@ -11,6 +11,10 @@ void Settings::Update(float sec) {
 	ImGui::Text("Engine Settings");
 	ImGui::PopFont();
 
+	if(ImGui::Checkbox("Suspend on Focus Lost", &config->suspend_on_focus_lost)) {
+		config->SaveGameConfig();
+	}
+
 	if(ImGui::Checkbox("Use Compressed Textures", &config->use_compressed_textures)) {
 		config->SaveGameConfig();
 	}

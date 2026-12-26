@@ -129,7 +129,9 @@ LRESULT CALLBACK WinProc(HWND wnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 	case WM_KILLFOCUS:
 		if(game) {
 			input->ResetKeys();
-			game->Suspend();
+			if (config->suspend_on_focus_lost) {
+				game->Suspend();
+			}
 		}
 		break;
 	case WM_SETFOCUS:
@@ -142,7 +144,9 @@ LRESULT CALLBACK WinProc(HWND wnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 				crossEGL->CreateContext(false);
 			}
 #endif
-			game->Resume();
+			if (game->IsSuspended()) {
+				game->Resume();
+			}
 		}
 		break;
 	case WM_CLOSE: {

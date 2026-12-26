@@ -9,9 +9,11 @@ namespace cross {
 	for saving and loading data in non-volatile device memory. */
 class Config {
 public:
-	/* If engine suppose to use compressed textures */
+	/* If true engine execution will be held when window minimized (if supported) */
+	bool suspend_on_focus_lost			= true;
+	/* If true engine suppose to use compressed textures */
 	bool use_compressed_textures		= false;
-	/* If current platform emulates mobile device */
+	/* If true current platform emulates mobile device */
 	bool emulate_mobile					= false;
 
 	Config();

@@ -89,14 +89,15 @@ void Config::LoadGameConfig() {
 		String name = element->Attribute("name");
 		String strValue = element->Attribute("value");
 
+		if(name == "SuspendOnFocusLost") {
+			suspend_on_focus_lost = strValue == "true";
+		}
 		if(name == "UseCompressedTextures") {
 			use_compressed_textures = strValue == "true";
 		}
-
 		if(name == "EmulateMobile") {
 			emulate_mobile = strValue == "true";
 		}
-
 		if(name == "TextureFilter") {
 			texture_filter = Texture::StringToFilter(strValue);
 		}
@@ -139,6 +140,11 @@ void Config::SaveGameConfig() {
 	doc.LinkEndChild(element);
 
 	XMLElement* property = doc.NewElement("Property");
+	property->SetAttribute("name", "SuspendOnFocusLost");
+	property->SetAttribute("value", suspend_on_focus_lost ? "true" : "false");
+	element->LinkEndChild(property);
+
+	property = doc.NewElement("Property");
 	property->SetAttribute("name", "UseCompressedTextures");
 	property->SetAttribute("value", use_compressed_textures ? "true" : "false");
 	element->LinkEndChild(property);
