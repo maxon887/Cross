@@ -9,6 +9,11 @@ namespace cross {
 	for saving and loading data in non-volatile device memory. */
 class Config {
 public:
+	/* If engine suppose to use compressed textures */
+	bool use_compressed_textures		= false;
+	/* If current platform emulates mobile device */
+	bool emulate_mobile					= false;
+
 	Config();
 	~Config();
 
@@ -29,14 +34,9 @@ public:
 	/* Gets custom user property as bool */
 	bool GetBool(const String& key, bool def) const;
 
-	/* Returns true if engine suppose to use compressed textures */
-	bool UseCompressedTextures() const;
-	/* Returns true if current platform emulates mobile device */
-	bool IsEmulateMobile() const;
 	/* Returns texture filter that should be applied by default */
 	Texture::Filter GetTextureFilter() const;
 
-//internals
     void SaveGameConfig();
     void SaveUserConfig();
 
@@ -44,8 +44,6 @@ public:
 	void LoadUserConfig();
 
 protected:
-	bool use_compressed_textures		= false;
-	bool emulate_mobile					= false;
 	Texture::Filter texture_filter		= Texture::Filter::NEAREST;
 
 	Map<String, String> user_prefs = Map<String, String>();

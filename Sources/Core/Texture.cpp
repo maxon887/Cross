@@ -137,11 +137,11 @@ void Texture::Load(const String& filename) {
 }
 
 void Texture::Load(const String& filename, Texture::TilingMode tillingMode) {
-	Load(filename, tillingMode, config->GetTextureFilter(), config->UseCompressedTextures());
+	Load(filename, tillingMode, config->GetTextureFilter(), config->use_compressed_textures);
 }
 
 void Texture::Load(const String& filename, Texture::Filter filter) {
-	Load(filename, Texture::TilingMode::CLAMP_TO_EDGE, filter, config->UseCompressedTextures());
+	Load(filename, Texture::TilingMode::CLAMP_TO_EDGE, filter, config->use_compressed_textures);
 }
 
 void Texture::Load(const String& filename, Texture::TilingMode tillingMode, Texture::Filter filter, bool compressed) {

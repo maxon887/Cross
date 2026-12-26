@@ -3,7 +3,6 @@
 #include "Input.h"
 
 class View;
-class FilesView;
 
 using namespace cross;
 
@@ -24,10 +23,10 @@ protected:
 	bool fullscreen				= false;
 
 	Array<View*> views;
-	FilesView* files_view		= nullptr;
 	View* log					= nullptr;
 	View* stats					= nullptr;
 	View* about					= nullptr;
+	View* settings				= nullptr;
 
 	void UpdateDocking();
 	void SaveScene();

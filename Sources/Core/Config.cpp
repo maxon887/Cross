@@ -58,14 +58,6 @@ bool Config::GetBool(const String& key, bool def) const {
 	return GetInt(key, def) != 0;
 }
 
-bool Config::UseCompressedTextures() const {
-	return use_compressed_textures;
-}
-
-bool Config::IsEmulateMobile() const {
-	return emulate_mobile;
-}
-
 Texture::Filter Config::GetTextureFilter() const {
 	return texture_filter;
 }

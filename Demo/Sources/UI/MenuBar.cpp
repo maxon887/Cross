@@ -11,6 +11,7 @@
 #include "UI/Views/About.h"
 #include "UI/Views/LaunchView.h"
 #include "UI/Views/PropertiesView.h"
+#include "UI/Views/Settings.h"
 #include "Scenes/DemoScene.h"
 #include "File.h"
 
@@ -19,15 +20,15 @@
 
 MenuBar::MenuBar() {
 	CameraControllerView* cameraController = CREATE CameraControllerView();
-	files_view = CREATE FilesView();
+	FilesView* filesView = CREATE FilesView();
 	SceneView* sceneView = CREATE SceneView();
-	ComponentsView* componentsView = CREATE ComponentsView(sceneView, files_view);
-	PropertiesView* propertiesView = CREATE PropertiesView(files_view);
+	ComponentsView* componentsView = CREATE ComponentsView(sceneView, filesView);
+	PropertiesView* propertiesView = CREATE PropertiesView(filesView);
 	views.Add(componentsView);
 	views.Add(propertiesView);
 	views.Add(cameraController);
 	views.Add(sceneView);
-	views.Add(files_view);
+	views.Add(filesView);
 	for(View* v : views) {
 		if(v->IsVisible()) {
 			v->Shown();
@@ -37,6 +38,7 @@ MenuBar::MenuBar() {
 	log = CREATE Log();
 	stats = CREATE Stats();
 	about = CREATE About();
+	settings = CREATE Settings();
 
 	input->KeyPressed.Connect(this, &MenuBar::KeyPressed);
 }
@@ -53,6 +55,7 @@ MenuBar::~MenuBar() {
 	}
 	views.Clear();
 
+	delete settings;
 	delete about;
 	delete stats;
 	delete log;
@@ -72,6 +75,7 @@ void MenuBar::Update(float sec) {
 	log->Run(sec);
 	stats->Run(sec);
 	about->Run(sec);
+	settings->Run(sec);
 }
 
 void MenuBar::ShowMenu() {
@@ -123,6 +127,10 @@ void MenuBar::ShowMenu() {
 #else
 			static const char* backShortcut = "Ctrl+X";
 #endif
+			if(ImGui::MenuItem("Settings")) {
+				settings->Show();
+			}
+
 			if(ImGui::MenuItem("Back to Main", os->IsMobile() ? "" : backShortcut, false, !demo->GetLaunchView()->IsVisible())) {
 				demo->ToMain();
 			}

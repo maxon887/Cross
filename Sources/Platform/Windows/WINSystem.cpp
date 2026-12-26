@@ -116,7 +116,7 @@ void WINSystem::Sleep(float milis) {
 }
 
 bool WINSystem::IsMobile() {
-	return config->IsEmulateMobile();
+	return config->emulate_mobile;
 }
 
 void WINSystem::OpenFileExternal(const String& filename) {
