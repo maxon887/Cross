@@ -339,6 +339,7 @@ xcopy "$(ProjectDir)Binaries\x64\fmod.dll" "$(ProjectDir)Release\" /D /Y</Comman
     <ClCompile Include="..\..\Sources\UI\Views\Log.cpp" />
     <ClCompile Include="..\..\Sources\UI\Views\PropertiesView.cpp" />
     <ClCompile Include="..\..\Sources\UI\Views\SceneView.cpp" />
+    <ClCompile Include="..\..\Sources\UI\Views\Settings.cpp" />
     <ClCompile Include="..\..\Sources\UI\Views\Stats.cpp" />
     <ClCompile Include="..\..\Sources\UI\Views\View.cpp" />
   </ItemGroup>
@@ -441,6 +442,7 @@ xcopy "$(ProjectDir)Binaries\x64\fmod.dll" "$(ProjectDir)Release\" /D /Y</Comman
     <ClInclude Include="..\..\Sources\UI\Views\Log.h" />
     <ClInclude Include="..\..\Sources\UI\Views\PropertiesView.h" />
     <ClInclude Include="..\..\Sources\UI\Views\SceneView.h" />
+    <ClInclude Include="..\..\Sources\UI\Views\Settings.h" />
     <ClInclude Include="..\..\Sources\UI\Views\Stats.h" />
     <ClInclude Include="..\..\Sources\UI\Views\View.h" />
     <ClInclude Include="resource.h" />
