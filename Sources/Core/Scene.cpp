@@ -20,7 +20,10 @@ Scene::Scene() {
 }
 
 Scene::~Scene() {
+	U64 startTime = os->GetTime();
 	delete root;
+	float loadTime = (float)(os->GetTime() - startTime) / 1000.f;
+	os->LogIt("\tScene::~Scene finished in #ms", String(loadTime, "%0.1f", 20));
 }
 
 void Scene::Start() {

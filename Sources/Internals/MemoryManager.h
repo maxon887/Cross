@@ -52,6 +52,7 @@ private:
 	~MemoryManager();
 
 	void SanityCheck();
+	bool CheckObjectCorruption(const MemoryObject& memoryObject);
 	MemoryObject* FindObject(void* address);
 	void Log(const char* msg, ...);
 };

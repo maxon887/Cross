@@ -74,8 +74,6 @@ void* MemoryManager::Alloc(U64 size, const char* filename, U64 line) {
 			alloc_objects = (MemoryObject*)realloc(alloc_objects, sizeof(MemoryObject) * (Size)capacity);
 		}
 
-		SanityCheck();
-
 		alloc_objects[object_count].address = malloc((Size)(size + 4));
 		alloc_objects[object_count].filename = filename;
 		alloc_objects[object_count].line = line;
@@ -95,7 +93,6 @@ void* MemoryManager::Alloc(U64 size, const char* filename, U64 line) {
 void* MemoryManager::ReAlloc(void* pointer, U64 size, const char* filename, U64 line) {
 	if(!dead) {
 		mut.lock();
-		SanityCheck();
 
 		MemoryObject* obj = FindObject(pointer);
 		if(!obj)
@@ -103,6 +100,7 @@ void* MemoryManager::ReAlloc(void* pointer, U64 size, const char* filename, U64 
 			Log("Can not find memory object");
 			assert(false);//we also could rearrange new block of memory
 		}
+		CheckObjectCorruption(*obj);
 		obj->address = realloc(pointer, (Size)(size + 4));
 		obj->filename = filename;
 		obj->size = size;
@@ -118,13 +116,13 @@ void* MemoryManager::ReAlloc(void* pointer, U64 size, const char* filename, U64 
 void MemoryManager::Free(void* address) {
 	if(!dead) {
 		mut.lock();
-		SanityCheck();
 		if(address == nullptr) {
 			mut.unlock();
 			return;
 		}
 		for(U64 i = 0; i < object_count; i++) {
 			if(alloc_objects[i].address == address) {
+				CheckObjectCorruption(alloc_objects[i]);
 				free(address);
 				if(i != object_count - 1) {
 					memcpy(alloc_objects + i, alloc_objects + object_count - 1, sizeof(MemoryObject));
@@ -172,20 +170,28 @@ U64 MemoryManager::AllocatedMemory() const {
 void MemoryManager::SanityCheck() {
 	U64 count = 0;
 	for(U64 i = 0; i < object_count; ++i) {
-		char* temp = (char*)alloc_objects[i].address;
-		temp += alloc_objects[i].size;
-		if(memcmp(temp, &check_code, 4) != 0) {
-			Log("Memory corrupted at 0x%08X: %d bytes(%s: %d)\n",
-				(U64)alloc_objects[i].address,
-				alloc_objects[i].size,
-				alloc_objects[i].filename,
-				alloc_objects[i].line);
+		if(!CheckObjectCorruption(alloc_objects[i])) {
 			count++;
 		}
 	}
 	if(count != 0) {
 		Log("Sanity Check failed\nTotal: %d corrupted buffers\n", count);
 		assert(false);
+	}
+}
+
+bool MemoryManager::CheckObjectCorruption(const MemoryManager::MemoryObject& memoryObject) {
+	char* address = (char*)memoryObject.address + memoryObject.size;
+	if(memcmp(address, &check_code, 4) != 0) {
+		Log("Memory corrupted at %08llX: %d bytes(%s: %d)\n",
+			(U64)memoryObject.address,
+			memoryObject.size,
+			memoryObject.filename,
+			memoryObject.line);
+		assert(false);
+		return false;
+	} else {
+		return true;
 	}
 }
 
