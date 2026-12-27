@@ -1,6 +1,8 @@
 #include "Debugger.h"
 #include "System.h"
 
+#include <cfloat>
+
 using namespace cross;
 
 Debugger* Debugger::instance = nullptr;
