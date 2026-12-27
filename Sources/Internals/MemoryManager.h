@@ -20,14 +20,6 @@ void operator delete[](void* p, const char* filename, cross::U64 line);
 
 namespace cross{
 
-template<class T>
-void Destroy(const T* p) {
-	if(p) {
-		p->~T();
-		MemoryManager::Instance()->Free((void*)p);
-	}
-}
-
 class MemoryManager {
 public:
 	static bool dead;
@@ -69,6 +61,14 @@ private:
 	bool CheckObjectCorruption(Header* header);
 	void Log(const char* msg, ...);
 };
+
+template<class T>
+void Destroy(const T* p) {
+	if(p) {
+		p->~T();
+		MemoryManager::Instance()->Free((void*)p);
+	}
+}
 
 }
 
