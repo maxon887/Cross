@@ -18,6 +18,7 @@
 		50051E0C2D36447800DC094B /* SceneView.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 50051DFF2D36447800DC094B /* SceneView.cpp */; };
 		50051E0D2D36447800DC094B /* Stats.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 50051E012D36447800DC094B /* Stats.cpp */; };
 		50051E0E2D36447800DC094B /* ComponentsView.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 50051DF52D36447800DC094B /* ComponentsView.cpp */; };
+		5042FC6C30E11C940011E955 /* Settings.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5042FC6A30E11C940011E955 /* Settings.cpp */; };
 		50424D282C57BC9D00CE0055 /* imgui_widgets.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 50424D1B2C57BC9C00CE0055 /* imgui_widgets.cpp */; };
 		50424D292C57BC9D00CE0055 /* imgui_demo.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 50424D1F2C57BC9D00CE0055 /* imgui_demo.cpp */; };
 		50424D2A2C57BC9D00CE0055 /* imgui_freetype.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 50424D202C57BC9D00CE0055 /* imgui_freetype.cpp */; };
@@ -30,7 +31,6 @@
 		50424D592C57BDC300CE0055 /* MaterialVisualBox.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 50424D482C57BDC300CE0055 /* MaterialVisualBox.cpp */; };
 		50424D5D2C57BEBD00CE0055 /* FileUtils.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 50424D5B2C57BEBD00CE0055 /* FileUtils.cpp */; };
 		505A2AB62F099EE100C3764A /* String.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 505A2AB42F099EE100C3764A /* String.cpp */; };
-		5088C2C82F3B36120081447E /* Shooter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5088C2C62F3B36120081447E /* Shooter.cpp */; };
 		5098D4592DB4EC30000E9958 /* StringTest.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5098D4542DB4EC30000E9958 /* StringTest.cpp */; };
 		5098D45A2DB4EC30000E9958 /* ArrayTest.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5098D4522DB4EC30000E9958 /* ArrayTest.cpp */; };
 		5098D45B2DB4EC30000E9958 /* Tester.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5098D4562DB4EC30000E9958 /* Tester.cpp */; };
@@ -86,9 +86,6 @@
 		9D5884DC20236236002820F2 /* Audio.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9D5884D920236236002820F2 /* Audio.cpp */; };
 		9DBEB34E20C5770100D3E8C6 /* Property.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9DBEB34C20C5770100D3E8C6 /* Property.cpp */; };
 		9DDFFEFA1F46EF1700A6E782 /* MemoryManager.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9DDFFE111F46EF1700A6E782 /* MemoryManager.cpp */; };
-		9DDFFF021F46EF1700A6E782 /* image_helper.c in Sources */ = {isa = PBXBuildFile; fileRef = 9DDFFE7B1F46EF1700A6E782 /* image_helper.c */; settings = {COMPILER_FLAGS = "-w"; }; };
-		9DDFFF031F46EF1700A6E782 /* SOIL.c in Sources */ = {isa = PBXBuildFile; fileRef = 9DDFFE7D1F46EF1700A6E782 /* SOIL.c */; settings = {COMPILER_FLAGS = "-w"; }; };
-		9DDFFF041F46EF1700A6E782 /* stb_image_aug.c in Sources */ = {isa = PBXBuildFile; fileRef = 9DDFFE7F1F46EF1700A6E782 /* stb_image_aug.c */; settings = {COMPILER_FLAGS = "-w"; }; };
 		9DDFFF051F46EF1700A6E782 /* tinyxml2.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9DDFFE841F46EF1700A6E782 /* tinyxml2.cpp */; };
 		9DDFFF061F46EF1700A6E782 /* All.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9DDFFE871F46EF1700A6E782 /* All.cpp */; };
 		9DDFFF071F46EF1700A6E782 /* Matrix.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9DDFFE891F46EF1700A6E782 /* Matrix.cpp */; };
@@ -158,6 +155,8 @@
 		50424D482C57BDC300CE0055 /* MaterialVisualBox.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = MaterialVisualBox.cpp; sourceTree = "<group>"; };
 		50424D5B2C57BEBD00CE0055 /* FileUtils.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = FileUtils.cpp; sourceTree = "<group>"; };
 		50424D5C2C57BEBD00CE0055 /* FileUtils.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FileUtils.h; sourceTree = "<group>"; };
+		5042FC6930E11C940011E955 /* Settings.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Settings.h; sourceTree = "<group>"; };
+		5042FC6A30E11C940011E955 /* Settings.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Settings.cpp; sourceTree = "<group>"; };
 		505A2AAC2F099EE100C3764A /* Array.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Array.h; sourceTree = "<group>"; };
 		505A2AAD2F099EE100C3764A /* Event.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Event.h; sourceTree = "<group>"; };
 		505A2AAE2F099EE100C3764A /* Factory.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Factory.h; sourceTree = "<group>"; };
@@ -167,8 +166,6 @@
 		505A2AB22F099EE100C3764A /* Set.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Set.h; sourceTree = "<group>"; };
 		505A2AB32F099EE100C3764A /* String.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = String.h; sourceTree = "<group>"; };
 		505A2AB42F099EE100C3764A /* String.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = String.cpp; sourceTree = "<group>"; };
-		5088C2C52F3B36120081447E /* Shooter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Shooter.h; sourceTree = "<group>"; };
-		5088C2C62F3B36120081447E /* Shooter.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Shooter.cpp; sourceTree = "<group>"; };
 		5098D4512DB4EC30000E9958 /* ArrayTest.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ArrayTest.h; sourceTree = "<group>"; };
 		5098D4522DB4EC30000E9958 /* ArrayTest.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ArrayTest.cpp; sourceTree = "<group>"; };
 		5098D4532DB4EC30000E9958 /* StringTest.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = StringTest.h; sourceTree = "<group>"; };
@@ -329,62 +326,9 @@
 		9DDFFE451F46EF1700A6E782 /* fmod_dsp_effects.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = fmod_dsp_effects.h; sourceTree = "<group>"; };
 		9DDFFE461F46EF1700A6E782 /* fmod_errors.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = fmod_errors.h; sourceTree = "<group>"; };
 		9DDFFE471F46EF1700A6E782 /* fmod_output.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = fmod_output.h; sourceTree = "<group>"; };
-		9DDFFE4C1F46EF1700A6E782 /* ftconfig.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ftconfig.h; sourceTree = "<group>"; };
-		9DDFFE4D1F46EF1700A6E782 /* ftheader.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ftheader.h; sourceTree = "<group>"; };
-		9DDFFE4E1F46EF1700A6E782 /* ftmodule.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ftmodule.h; sourceTree = "<group>"; };
-		9DDFFE4F1F46EF1700A6E782 /* ftoption.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ftoption.h; sourceTree = "<group>"; };
-		9DDFFE501F46EF1700A6E782 /* ftstdlib.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ftstdlib.h; sourceTree = "<group>"; };
-		9DDFFE511F46EF1700A6E782 /* freetype.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = freetype.h; sourceTree = "<group>"; };
-		9DDFFE521F46EF1700A6E782 /* ftbbox.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ftbbox.h; sourceTree = "<group>"; };
-		9DDFFE531F46EF1700A6E782 /* ftbdf.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ftbdf.h; sourceTree = "<group>"; };
-		9DDFFE541F46EF1700A6E782 /* ftbitmap.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ftbitmap.h; sourceTree = "<group>"; };
-		9DDFFE551F46EF1700A6E782 /* ftcache.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ftcache.h; sourceTree = "<group>"; };
-		9DDFFE561F46EF1700A6E782 /* ftchapters.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ftchapters.h; sourceTree = "<group>"; };
-		9DDFFE571F46EF1700A6E782 /* fterrdef.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = fterrdef.h; sourceTree = "<group>"; };
-		9DDFFE581F46EF1700A6E782 /* fterrors.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = fterrors.h; sourceTree = "<group>"; };
-		9DDFFE591F46EF1700A6E782 /* ftgasp.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ftgasp.h; sourceTree = "<group>"; };
-		9DDFFE5A1F46EF1700A6E782 /* ftglyph.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ftglyph.h; sourceTree = "<group>"; };
-		9DDFFE5B1F46EF1700A6E782 /* ftgxval.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ftgxval.h; sourceTree = "<group>"; };
-		9DDFFE5C1F46EF1700A6E782 /* ftgzip.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ftgzip.h; sourceTree = "<group>"; };
-		9DDFFE5D1F46EF1700A6E782 /* ftimage.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ftimage.h; sourceTree = "<group>"; };
-		9DDFFE5E1F46EF1700A6E782 /* ftincrem.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ftincrem.h; sourceTree = "<group>"; };
-		9DDFFE5F1F46EF1700A6E782 /* ftlcdfil.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ftlcdfil.h; sourceTree = "<group>"; };
-		9DDFFE601F46EF1700A6E782 /* ftlist.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ftlist.h; sourceTree = "<group>"; };
-		9DDFFE611F46EF1700A6E782 /* ftlzw.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ftlzw.h; sourceTree = "<group>"; };
-		9DDFFE621F46EF1700A6E782 /* ftmac.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ftmac.h; sourceTree = "<group>"; };
-		9DDFFE631F46EF1700A6E782 /* ftmm.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ftmm.h; sourceTree = "<group>"; };
-		9DDFFE641F46EF1700A6E782 /* ftmodapi.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ftmodapi.h; sourceTree = "<group>"; };
-		9DDFFE651F46EF1700A6E782 /* ftmoderr.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ftmoderr.h; sourceTree = "<group>"; };
-		9DDFFE661F46EF1700A6E782 /* ftotval.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ftotval.h; sourceTree = "<group>"; };
-		9DDFFE671F46EF1700A6E782 /* ftoutln.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ftoutln.h; sourceTree = "<group>"; };
-		9DDFFE681F46EF1700A6E782 /* ftpfr.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ftpfr.h; sourceTree = "<group>"; };
-		9DDFFE691F46EF1700A6E782 /* ftrender.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ftrender.h; sourceTree = "<group>"; };
-		9DDFFE6A1F46EF1700A6E782 /* ftsizes.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ftsizes.h; sourceTree = "<group>"; };
-		9DDFFE6B1F46EF1700A6E782 /* ftsnames.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ftsnames.h; sourceTree = "<group>"; };
-		9DDFFE6C1F46EF1700A6E782 /* ftstroke.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ftstroke.h; sourceTree = "<group>"; };
-		9DDFFE6D1F46EF1700A6E782 /* ftsynth.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ftsynth.h; sourceTree = "<group>"; };
-		9DDFFE6E1F46EF1700A6E782 /* ftsystem.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ftsystem.h; sourceTree = "<group>"; };
-		9DDFFE6F1F46EF1700A6E782 /* fttrigon.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = fttrigon.h; sourceTree = "<group>"; };
-		9DDFFE701F46EF1700A6E782 /* fttypes.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = fttypes.h; sourceTree = "<group>"; };
-		9DDFFE711F46EF1700A6E782 /* ftwinfnt.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ftwinfnt.h; sourceTree = "<group>"; };
-		9DDFFE721F46EF1700A6E782 /* ftxf86.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ftxf86.h; sourceTree = "<group>"; };
-		9DDFFE731F46EF1700A6E782 /* t1tables.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = t1tables.h; sourceTree = "<group>"; };
-		9DDFFE741F46EF1700A6E782 /* ttnameid.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ttnameid.h; sourceTree = "<group>"; };
-		9DDFFE751F46EF1700A6E782 /* tttables.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = tttables.h; sourceTree = "<group>"; };
-		9DDFFE761F46EF1700A6E782 /* tttags.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = tttags.h; sourceTree = "<group>"; };
-		9DDFFE771F46EF1700A6E782 /* ttunpat.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ttunpat.h; sourceTree = "<group>"; };
-		9DDFFE781F46EF1700A6E782 /* ft2build.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ft2build.h; sourceTree = "<group>"; };
-		9DDFFE7A1F46EF1700A6E782 /* image_DXT.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = image_DXT.h; sourceTree = "<group>"; };
-		9DDFFE7B1F46EF1700A6E782 /* image_helper.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = image_helper.c; sourceTree = "<group>"; };
-		9DDFFE7C1F46EF1700A6E782 /* image_helper.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = image_helper.h; sourceTree = "<group>"; };
-		9DDFFE7D1F46EF1700A6E782 /* SOIL.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = SOIL.c; sourceTree = "<group>"; };
-		9DDFFE7E1F46EF1700A6E782 /* SOIL.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SOIL.h; sourceTree = "<group>"; };
-		9DDFFE7F1F46EF1700A6E782 /* stb_image_aug.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = stb_image_aug.c; sourceTree = "<group>"; };
-		9DDFFE801F46EF1700A6E782 /* stb_image_aug.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = stb_image_aug.h; sourceTree = "<group>"; };
-		9DDFFE811F46EF1700A6E782 /* stbi_DDS_aug.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = stbi_DDS_aug.h; sourceTree = "<group>"; };
-		9DDFFE821F46EF1700A6E782 /* stbi_DDS_aug_c.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = stbi_DDS_aug_c.h; sourceTree = "<group>"; };
 		9DDFFE841F46EF1700A6E782 /* tinyxml2.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = tinyxml2.cpp; sourceTree = "<group>"; };
 		9DDFFE851F46EF1700A6E782 /* tinyxml2.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = tinyxml2.h; sourceTree = "<group>"; };
+		9DDFFE861F46EF1700A6E783 /* stb_image.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = stb_image.h; sourceTree = "<group>"; };
 		9DDFFE871F46EF1700A6E782 /* All.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = All.cpp; sourceTree = "<group>"; };
 		9DDFFE881F46EF1700A6E782 /* All.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = All.h; sourceTree = "<group>"; };
 		9DDFFE891F46EF1700A6E782 /* Matrix.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = Matrix.cpp; sourceTree = "<group>"; };
@@ -414,12 +358,6 @@
 		9DDFFF2A1F46F37300A6E782 /* libfmod_iphonesimulator.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libfmod_iphonesimulator.a; sourceTree = "<group>"; };
 		9DDFFF2B1F46F37300A6E782 /* libfmodL_iphoneos.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libfmodL_iphoneos.a; sourceTree = "<group>"; };
 		9DDFFF2C1F46F37300A6E782 /* libfmodL_iphonesimulator.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libfmodL_iphonesimulator.a; sourceTree = "<group>"; };
-		9DDFFF2D1F46F37300A6E782 /* libFreetype2.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libFreetype2.a; sourceTree = "<group>"; };
-		9DDFFF3A1F46F5CF00A6E782 /* libfmod_iphoneos.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libfmod_iphoneos.a; sourceTree = "<group>"; };
-		9DDFFF3B1F46F5CF00A6E782 /* libfmod_iphonesimulator.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libfmod_iphonesimulator.a; sourceTree = "<group>"; };
-		9DDFFF3C1F46F5CF00A6E782 /* libfmodL_iphoneos.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libfmodL_iphoneos.a; sourceTree = "<group>"; };
-		9DDFFF3D1F46F5CF00A6E782 /* libfmodL_iphonesimulator.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libfmodL_iphonesimulator.a; sourceTree = "<group>"; };
-		9DDFFF3E1F46F5CF00A6E782 /* libFreetype2.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libFreetype2.a; sourceTree = "<group>"; };
 		9DFE61731F4C3B2900418EC2 /* libassimp_iphonesimulator.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libassimp_iphonesimulator.a; sourceTree = "<group>"; };
 		9DFE61791F4C3E7C00418EC2 /* libassimp_iphoneos.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libassimp_iphoneos.a; sourceTree = "<group>"; };
 		D46920931DD68C4F00CF949F /* libz.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libz.tbd; path = usr/lib/libz.tbd; sourceTree = SDKROOT; };
@@ -474,6 +412,8 @@
 				50051E032D36447800DC094B /* View.cpp */,
 				500202342D3D00120065374D /* CameraControllerView.h */,
 				500202352D3D00120065374D /* CameraControllerView.cpp */,
+				5042FC6930E11C940011E955 /* Settings.h */,
+				5042FC6A30E11C940011E955 /* Settings.cpp */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -520,15 +460,6 @@
 				505A2AB42F099EE100C3764A /* String.cpp */,
 			);
 			path = Base;
-			sourceTree = "<group>";
-		};
-		5088C2C72F3B36120081447E /* Shooter */ = {
-			isa = PBXGroup;
-			children = (
-				5088C2C52F3B36120081447E /* Shooter.h */,
-				5088C2C62F3B36120081447E /* Shooter.cpp */,
-			);
-			path = Shooter;
 			sourceTree = "<group>";
 		};
 		5098D4582DB4EC30000E9958 /* Tests */ = {
@@ -637,7 +568,6 @@
 		9D54BB311FBC4316009E8469 /* Sources */ = {
 			isa = PBXGroup;
 			children = (
-				5088C2C72F3B36120081447E /* Shooter */,
 				5098D4582DB4EC30000E9958 /* Tests */,
 				9D40A86A2099E8F000F6902F /* UI */,
 				50424D192C57BC6800CE0055 /* ThirdParty */,
@@ -760,8 +690,7 @@
 			children = (
 				9DDFFE141F46EF1700A6E782 /* Assimp */,
 				9DDFFE3F1F46EF1700A6E782 /* FMOD */,
-				9DDFFE481F46EF1700A6E782 /* FreeType */,
-				9DDFFE791F46EF1700A6E782 /* SOIL */,
+				9DDFFE861F46EF1700A6E784 /* stb */,
 				9DDFFE831F46EF1700A6E782 /* TinyXML2 */,
 			);
 			path = Libs;
@@ -838,98 +767,6 @@
 			path = FMOD;
 			sourceTree = "<group>";
 		};
-		9DDFFE481F46EF1700A6E782 /* FreeType */ = {
-			isa = PBXGroup;
-			children = (
-				9DDFFE491F46EF1700A6E782 /* freetype2 */,
-				9DDFFE781F46EF1700A6E782 /* ft2build.h */,
-			);
-			path = FreeType;
-			sourceTree = "<group>";
-		};
-		9DDFFE491F46EF1700A6E782 /* freetype2 */ = {
-			isa = PBXGroup;
-			children = (
-				9DDFFE4A1F46EF1700A6E782 /* freetype */,
-			);
-			path = freetype2;
-			sourceTree = "<group>";
-		};
-		9DDFFE4A1F46EF1700A6E782 /* freetype */ = {
-			isa = PBXGroup;
-			children = (
-				9DDFFE4B1F46EF1700A6E782 /* config */,
-				9DDFFE511F46EF1700A6E782 /* freetype.h */,
-				9DDFFE521F46EF1700A6E782 /* ftbbox.h */,
-				9DDFFE531F46EF1700A6E782 /* ftbdf.h */,
-				9DDFFE541F46EF1700A6E782 /* ftbitmap.h */,
-				9DDFFE551F46EF1700A6E782 /* ftcache.h */,
-				9DDFFE561F46EF1700A6E782 /* ftchapters.h */,
-				9DDFFE571F46EF1700A6E782 /* fterrdef.h */,
-				9DDFFE581F46EF1700A6E782 /* fterrors.h */,
-				9DDFFE591F46EF1700A6E782 /* ftgasp.h */,
-				9DDFFE5A1F46EF1700A6E782 /* ftglyph.h */,
-				9DDFFE5B1F46EF1700A6E782 /* ftgxval.h */,
-				9DDFFE5C1F46EF1700A6E782 /* ftgzip.h */,
-				9DDFFE5D1F46EF1700A6E782 /* ftimage.h */,
-				9DDFFE5E1F46EF1700A6E782 /* ftincrem.h */,
-				9DDFFE5F1F46EF1700A6E782 /* ftlcdfil.h */,
-				9DDFFE601F46EF1700A6E782 /* ftlist.h */,
-				9DDFFE611F46EF1700A6E782 /* ftlzw.h */,
-				9DDFFE621F46EF1700A6E782 /* ftmac.h */,
-				9DDFFE631F46EF1700A6E782 /* ftmm.h */,
-				9DDFFE641F46EF1700A6E782 /* ftmodapi.h */,
-				9DDFFE651F46EF1700A6E782 /* ftmoderr.h */,
-				9DDFFE661F46EF1700A6E782 /* ftotval.h */,
-				9DDFFE671F46EF1700A6E782 /* ftoutln.h */,
-				9DDFFE681F46EF1700A6E782 /* ftpfr.h */,
-				9DDFFE691F46EF1700A6E782 /* ftrender.h */,
-				9DDFFE6A1F46EF1700A6E782 /* ftsizes.h */,
-				9DDFFE6B1F46EF1700A6E782 /* ftsnames.h */,
-				9DDFFE6C1F46EF1700A6E782 /* ftstroke.h */,
-				9DDFFE6D1F46EF1700A6E782 /* ftsynth.h */,
-				9DDFFE6E1F46EF1700A6E782 /* ftsystem.h */,
-				9DDFFE6F1F46EF1700A6E782 /* fttrigon.h */,
-				9DDFFE701F46EF1700A6E782 /* fttypes.h */,
-				9DDFFE711F46EF1700A6E782 /* ftwinfnt.h */,
-				9DDFFE721F46EF1700A6E782 /* ftxf86.h */,
-				9DDFFE731F46EF1700A6E782 /* t1tables.h */,
-				9DDFFE741F46EF1700A6E782 /* ttnameid.h */,
-				9DDFFE751F46EF1700A6E782 /* tttables.h */,
-				9DDFFE761F46EF1700A6E782 /* tttags.h */,
-				9DDFFE771F46EF1700A6E782 /* ttunpat.h */,
-			);
-			path = freetype;
-			sourceTree = "<group>";
-		};
-		9DDFFE4B1F46EF1700A6E782 /* config */ = {
-			isa = PBXGroup;
-			children = (
-				9DDFFE4C1F46EF1700A6E782 /* ftconfig.h */,
-				9DDFFE4D1F46EF1700A6E782 /* ftheader.h */,
-				9DDFFE4E1F46EF1700A6E782 /* ftmodule.h */,
-				9DDFFE4F1F46EF1700A6E782 /* ftoption.h */,
-				9DDFFE501F46EF1700A6E782 /* ftstdlib.h */,
-			);
-			path = config;
-			sourceTree = "<group>";
-		};
-		9DDFFE791F46EF1700A6E782 /* SOIL */ = {
-			isa = PBXGroup;
-			children = (
-				9DDFFE7A1F46EF1700A6E782 /* image_DXT.h */,
-				9DDFFE7B1F46EF1700A6E782 /* image_helper.c */,
-				9DDFFE7C1F46EF1700A6E782 /* image_helper.h */,
-				9DDFFE7D1F46EF1700A6E782 /* SOIL.c */,
-				9DDFFE7E1F46EF1700A6E782 /* SOIL.h */,
-				9DDFFE7F1F46EF1700A6E782 /* stb_image_aug.c */,
-				9DDFFE801F46EF1700A6E782 /* stb_image_aug.h */,
-				9DDFFE811F46EF1700A6E782 /* stbi_DDS_aug.h */,
-				9DDFFE821F46EF1700A6E782 /* stbi_DDS_aug_c.h */,
-			);
-			path = SOIL;
-			sourceTree = "<group>";
-		};
 		9DDFFE831F46EF1700A6E782 /* TinyXML2 */ = {
 			isa = PBXGroup;
 			children = (
@@ -937,6 +774,14 @@
 				9DDFFE851F46EF1700A6E782 /* tinyxml2.h */,
 			);
 			path = TinyXML2;
+			sourceTree = "<group>";
+		};
+		9DDFFE861F46EF1700A6E784 /* stb */ = {
+			isa = PBXGroup;
+			children = (
+				9DDFFE861F46EF1700A6E783 /* stb_image.h */,
+			);
+			path = stb;
 			sourceTree = "<group>";
 		};
 		9DDFFE861F46EF1700A6E782 /* Math */ = {
@@ -1001,16 +846,10 @@
 				50D4DB782C5A6615007E066E /* AVFoundation.framework */,
 				9DFE61791F4C3E7C00418EC2 /* libassimp_iphoneos.a */,
 				9DFE61731F4C3B2900418EC2 /* libassimp_iphonesimulator.a */,
-				9DDFFF3A1F46F5CF00A6E782 /* libfmod_iphoneos.a */,
-				9DDFFF3B1F46F5CF00A6E782 /* libfmod_iphonesimulator.a */,
-				9DDFFF3C1F46F5CF00A6E782 /* libfmodL_iphoneos.a */,
-				9DDFFF3D1F46F5CF00A6E782 /* libfmodL_iphonesimulator.a */,
-				9DDFFF3E1F46F5CF00A6E782 /* libFreetype2.a */,
 				9DDFFF291F46F37300A6E782 /* libfmod_iphoneos.a */,
 				9DDFFF2A1F46F37300A6E782 /* libfmod_iphonesimulator.a */,
 				9DDFFF2B1F46F37300A6E782 /* libfmodL_iphoneos.a */,
 				9DDFFF2C1F46F37300A6E782 /* libfmodL_iphonesimulator.a */,
-				9DDFFF2D1F46F37300A6E782 /* libFreetype2.a */,
 				D46920971DD6909300CF949F /* libc++.tbd */,
 				D46920951DD68E6800CF949F /* libz.1.2.8.tbd */,
 				D46920931DD68C4F00CF949F /* libz.tbd */,
@@ -1118,7 +957,7 @@
 			files = (
 				9D54BB661FBC4316009E8469 /* Demo.cpp in Sources */,
 				9D33C16020D02B9F007EF97F /* DemoScene.cpp in Sources */,
-				9DDFFF041F46EF1700A6E782 /* stb_image_aug.c in Sources */,
+				5042FC6C30E11C940011E955 /* Settings.cpp in Sources */,
 				9DDFFF081F46EF1700A6E782 /* Quaternion.cpp in Sources */,
 				9D33C16720D02B9F007EF97F /* SpotLightScene.cpp in Sources */,
 				9D33C15D20D02B9F007EF97F /* DepthScene.cpp in Sources */,
@@ -1128,7 +967,6 @@
 				9D33C15A20D02B9F007EF97F /* DiffuseScene.cpp in Sources */,
 				9D54BBB41FBC433C009E8469 /* Material.cpp in Sources */,
 				9D54BBCD1FBC435B009E8469 /* Skybox.cpp in Sources */,
-				9DDFFF031F46EF1700A6E782 /* SOIL.c in Sources */,
 				50F0BA7E2C56D0E0005832F5 /* Graphics.cpp in Sources */,
 				9DDFFF091F46EF1700A6E782 /* Rect.cpp in Sources */,
 				9D54BB651FBC4316009E8469 /* AudioScreen.cpp in Sources */,
@@ -1165,7 +1003,6 @@
 				9D54BBB81FBC433C009E8469 /* Screen.cpp in Sources */,
 				9D54BBB51FBC433C009E8469 /* Mesh.cpp in Sources */,
 				9D54BBBC1FBC433C009E8469 /* Transform.cpp in Sources */,
-				9DDFFF021F46EF1700A6E782 /* image_helper.c in Sources */,
 				9DDFFF1E1F46EF1700A6E782 /* Shader.cpp in Sources */,
 				500202362D3D00120065374D /* CameraControllerView.cpp in Sources */,
 				9DDFFF071F46EF1700A6E782 /* Matrix.cpp in Sources */,
@@ -1176,7 +1013,6 @@
 				9D33C15B20D02B9F007EF97F /* RoughnessScene.cpp in Sources */,
 				9D5884DC20236236002820F2 /* Audio.cpp in Sources */,
 				50424D2B2C57BC9D00CE0055 /* imgui.cpp in Sources */,
-				5088C2C82F3B36120081447E /* Shooter.cpp in Sources */,
 				50424D282C57BC9D00CE0055 /* imgui_widgets.cpp in Sources */,
 				50424D5D2C57BEBD00CE0055 /* FileUtils.cpp in Sources */,
 				9DBEB34E20C5770100D3E8C6 /* Property.cpp in Sources */,
@@ -1325,7 +1161,7 @@
 				DEVELOPMENT_TEAM = X89X578Y93;
 				ENABLE_BITCODE = NO;
 				EXCLUDED_ARCHS = "";
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"DEBUG=1",
 					"$(inherited)",
@@ -1366,7 +1202,7 @@
 				DEVELOPMENT_TEAM = X89X578Y93;
 				ENABLE_BITCODE = NO;
 				EXCLUDED_ARCHS = "";
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					IOS,
 					GLES_SILENCE_DEPRECATION,
