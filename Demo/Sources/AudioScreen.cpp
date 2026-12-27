@@ -16,9 +16,9 @@ void AudioScreen::Start(){
 }
 
 void AudioScreen::Stop(){
-	delete bck_music;
-	delete jaguar;
-	delete truck;
+	DESTROY(bck_music);
+	DESTROY(jaguar);
+	DESTROY(truck);
 	Screen::Stop();
 }
 

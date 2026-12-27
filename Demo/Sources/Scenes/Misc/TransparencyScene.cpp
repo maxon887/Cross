@@ -84,12 +84,12 @@ void TransparencyScene::Start(){
 }
 
 void TransparencyScene::Stop(){
-	delete sphere_mat;
-	delete sphere_shader;
-	delete grass_mat;
-	delete grass_shader;
-	delete road_mat;
-	delete road_shader;
+	DESTROY(sphere_mat);
+	DESTROY(sphere_shader);
+	DESTROY(grass_mat);
+	DESTROY(grass_shader);
+	DESTROY(road_mat);
+	DESTROY(road_shader);
 	DemoScene::Stop();
 }
 

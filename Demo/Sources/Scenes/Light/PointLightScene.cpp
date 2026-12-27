@@ -43,8 +43,8 @@ void PointLightScene::Start(){
 }
 
 void PointLightScene::Stop(){
-	delete material;
-	delete shader;
-	delete cube;
+	DESTROY(material);
+	DESTROY(shader);
+	DESTROY(cube);
 	DemoScene::Stop();
 }

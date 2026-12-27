@@ -21,7 +21,7 @@ Scene::Scene() {
 
 Scene::~Scene() {
 	U64 startTime = os->GetTime();
-	delete root;
+	DESTROY(root);
 	float loadTime = (float)(os->GetTime() - startTime) / 1000.f;
 	os->LogIt("\tScene::~Scene finished in #ms", String(loadTime, "%0.1f", 20));
 }
@@ -41,16 +41,16 @@ void Scene::Stop() {
 	root->RemovedFromScene();
 	os->WindowResized.Disconnect(this, &Scene::OnWindowResize);
 	for(pair<U64, Texture*> pair : textures) {
-		delete pair.second;
+		DESTROY(pair.second);
 	}
 	for(pair<U64, Material*> pair : materials) {
-		delete pair.second;
+		DESTROY(pair.second);
 	}
 	for(pair<U64, Model*> pair : models) {
-		delete pair.second;
+		DESTROY(pair.second);
 	}
 	for(pair<U64, Shader*> pair : shaders) {
-		delete pair.second;
+		DESTROY(pair.second);
 	}
 	Screen::Stop();
 }
@@ -63,7 +63,7 @@ bool Scene::Load(const String& filename) {
 	XMLDocument doc;
 	XMLError error = doc.Parse((const char*)xmlFile->data, (Size)xmlFile->size);
 	CROSS_RETURN(error == XML_SUCCESS, false, "Can not parse shader xml file");
-	delete xmlFile;
+	DESTROY(xmlFile);
 
 	XMLElement* scene = doc.FirstChildElement("Scene");
 	CROSS_RETURN(scene, false, "Can not load scene. Root node Scene not found");
@@ -121,11 +121,11 @@ void Scene::Clear() {
 	root->RemoveChildren();
 	lights.clear();
 	for(pair<U64, Material*> pair : materials){
-		delete pair.second;
+		DESTROY(pair.second);
 	}
 	materials.clear();
 	for(pair<U64, Texture*> pair : textures) {
-		delete pair.second;
+		DESTROY(pair.second);
 	}
 	textures.clear();
 }
@@ -204,7 +204,7 @@ Material* Scene::GetMaterial(const String& xmlFile) {
 			materials[hash] = mat;
 			return mat;
 		} else {
-			delete mat;
+			DESTROY(mat);
 			return nullptr;
 		}
 	}
@@ -250,7 +250,7 @@ Model* Scene::GetModel(const String& modelFile, bool calcTangents /* = false*/) 
 			models[hash] = model;
 			return model;
 		} else {
-			delete model;
+			DESTROY(model);
 			return nullptr;
 		}
 	}
@@ -278,7 +278,7 @@ bool Scene::LoadEntity(Entity* parent, XMLElement* objectXML) {
 					entity->AddComponent(component);
 				} else {
 					CROSS_ASSERT(false, "Having problem loading Entity '#'", name);
-					delete component;
+					DESTROY(component);
 				}
 			} else {
 				CROSS_ASSERT(false, "Can't create component of type #", componentXML->Name());

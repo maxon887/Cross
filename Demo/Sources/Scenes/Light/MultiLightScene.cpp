@@ -71,8 +71,8 @@ void MultiLightScene::Start(){
 }
 
 void MultiLightScene::Stop(){
-	delete material;
-	delete shader;
-	delete cube;
+	DESTROY(material);
+	DESTROY(shader);
+	DESTROY(cube);
 	DemoScene::Stop();
 }

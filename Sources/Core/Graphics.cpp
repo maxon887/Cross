@@ -24,7 +24,7 @@ Graphics::Graphics() {
 }
 
 Graphics::~Graphics() {
-	delete shader_factory;
+	DESTROY(shader_factory);
 }
 
 void Graphics::Start() {
@@ -51,7 +51,7 @@ Shader* Graphics::LoadShader(const String& shaderfile) {
 	XMLDocument doc;
 	XMLError error = doc.Parse((const char*)xmlFile->data, (Size)xmlFile->size);
 	CROSS_RETURN(error == XML_SUCCESS, nullptr, "Can not parse shader xml file");
-	delete xmlFile;
+	DESTROY(xmlFile);
 
 	XMLElement* shaderXML = doc.FirstChildElement("Shader");
 	CROSS_RETURN(shaderXML, nullptr, "Can not find node Shader in XML file");

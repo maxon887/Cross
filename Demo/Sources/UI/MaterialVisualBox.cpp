@@ -22,10 +22,10 @@ MaterialVisualBox::MaterialVisualBox(FilesView* filesView) {
 MaterialVisualBox::~MaterialVisualBox() {
 	shader_selector->FileSelected.Disconnect(this, &MaterialVisualBox::OnShaderSelected);
 	files_view->FileSelected.Disconnect(this, &MaterialVisualBox::OnFileSelected);
-	delete shader_selector;
+	DESTROY(shader_selector);
 	DeleteMaterialIfNeeded();
 	for(pair<String, FileSelector*> textureSelector : texture_selectors) {
-		delete textureSelector.second;
+		DESTROY(textureSelector.second);
 	}
 }
 
@@ -76,7 +76,7 @@ void MaterialVisualBox::Update() {
 						prop.GetValue().texture = game->GetCurrentScene()->GetTexture(textureFilename);
 					} else {
 						Texture* texture = prop.GetValue().texture;
-						delete texture;
+						DESTROY(texture);
 						texture = CREATE Texture();
 						texture->Load(textureFilename);
 						prop.GetValue().texture = texture;
@@ -122,7 +122,7 @@ void MaterialVisualBox::OnFileSelected(const String& filename) {
 			bool success = mat->Load(filename, nullptr);
 			loaded_from_scene = false;
 			if(!success) {
-				delete mat;
+				DESTROY(mat);
 				mat = nullptr;
 			}
 		}
@@ -141,7 +141,7 @@ void MaterialVisualBox::OnShaderSelected(const String& filename) {
 	Shader* oldMaterialShader = mat->GetShader();
 	if(!filename.IsEmpty() && (!oldMaterialShader || filename != oldMaterialShader->GetFilename())) {
 		if(!loaded_from_scene) {
-			delete oldMaterialShader;
+			DESTROY(oldMaterialShader);
 		}
 		Shader* newShader = gfx->LoadShader(filename);
 		if(loaded_from_scene && !newShader->IsCompiled()) {
@@ -162,17 +162,17 @@ void MaterialVisualBox::DeleteMaterialIfNeeded() {
 	if(!loaded_from_scene && mat) {
 		for(Shader::Uniform& prop : mat->GetProperties()) {
 			if(prop.type == Shader::Uniform::Type::TEXTURE) {
-				delete prop.GetValue().texture;
+				DESTROY(prop.GetValue().texture);
 			}
 		}
-		delete mat->GetShader();
-		delete mat;
+		DESTROY(mat->GetShader());
+		DESTROY(mat);
 	}
 }
 
 void MaterialVisualBox::CreateTextureSelectors() {
 	for(pair<String, FileSelector*> textureSelector : texture_selectors) {
-		delete textureSelector.second;
+		DESTROY(textureSelector.second);
 	}
 	texture_selectors.clear();
 	for(Shader::Uniform& prop : mat->GetProperties()) {

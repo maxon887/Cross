@@ -49,5 +49,5 @@ String File::FromAbsoluteToAssetPath(const String &absolutePath) {
 }
 
 File::~File() {
-	delete[] data;
+	DESTROY(data);
 }

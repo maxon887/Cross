@@ -51,14 +51,14 @@ MenuBar::~MenuBar() {
 	}
 	input->KeyPressed.Disconnect(this, &MenuBar::KeyPressed);
 	for(View* v : views) {
-		delete v;
+		DESTROY(v);
 	}
 	views.Clear();
 
-	delete settings;
-	delete about;
-	delete stats;
-	delete log;
+	DESTROY(settings);
+	DESTROY(about);
+	DESTROY(stats);
+	DESTROY(log);
 }
 
 void MenuBar::Update(float sec) {
@@ -107,7 +107,7 @@ void MenuBar::ShowMenu() {
 				if(sceneFile != "") {
 					Scene* scene = CREATE DemoScene();
 					if(!scene->Load(sceneFile)) {
-						delete scene;
+						DESTROY(scene);
 						CROSS_ASSERT(false, "Can not load scene file, sorry");
 					} else {
 						game->SetScreen(scene);

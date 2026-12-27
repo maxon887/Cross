@@ -210,6 +210,6 @@ void SceneView::ContextMenu() {
 void SceneView::DeleteEntity() {
 	Entity* parent = selected_entity->GetParent();
 	parent->RemoveChild(selected_entity);
-	delete selected_entity;
+	DESTROY(selected_entity);
 	selected_entity = nullptr;
 }

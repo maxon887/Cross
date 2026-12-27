@@ -14,7 +14,7 @@ MeshVisualBox::MeshVisualBox(FilesView* filesView) {
 
 MeshVisualBox::~MeshVisualBox() {
 	material_file->FileSelected.Disconnect(this, &MeshVisualBox::MaterialSelected);
-	delete material_file;	
+	DESTROY(material_file);	
 }
 
 void MeshVisualBox::Update() {

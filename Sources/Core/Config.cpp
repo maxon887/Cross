@@ -80,7 +80,7 @@ void Config::LoadGameConfig() {
 	XMLDocument doc;
 	XMLError error = doc.Parse((const char*)xmlFile->data, (Size)xmlFile->size);
 	CROSS_FAIL(error == XML_SUCCESS, "Can not parse shader xml file");
-	delete xmlFile;
+	DESTROY(xmlFile);
 
 	XMLElement* root = doc.FirstChildElement("GameConfig");
 	CROSS_FAIL(root, "Failed to find GameConfig root element");
@@ -113,7 +113,7 @@ void Config::LoadUserConfig() {
 
 		XMLDocument doc;
 		XMLError error = doc.Parse((const char*)xmlFile->data, (Size)xmlFile->size);
-		delete xmlFile;
+		DESTROY(xmlFile);
 		CROSS_FAIL(error == XML_SUCCESS, "Can not parse shader xml file");
 
 		XMLElement* root;

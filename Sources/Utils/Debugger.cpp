@@ -15,7 +15,7 @@ Debugger* Debugger::Instance() {
 }
 
 void Debugger::Release() {
-	delete instance;
+	DESTROY(instance);
 	instance = nullptr;
 }
 

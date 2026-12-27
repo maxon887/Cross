@@ -29,8 +29,8 @@ void BillboardScene::Start() {
 }
 
 void BillboardScene::Stop() {
-	delete cubeMaterial;
-	delete billboardMaterial;
+	DESTROY(cubeMaterial);
+	DESTROY(billboardMaterial);
 	DemoScene::Stop();
 }
 

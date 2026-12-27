@@ -60,12 +60,12 @@ int GLES_Main(){
 
 	game->GetCurrentScreen()->Stop();
 	game->Stop();
-	delete gfxGL;
+	DESTROY(gfxGL);
 	crossEGL->DestroyContext(true);
-	delete crossEGL;
-	delete audio;
-	delete game;
-	delete cross::os;
+	DESTROY(crossEGL);
+	DESTROY(audio);
+	DESTROY(game);
+	DESTROY(cross::os);
 	Debugger::Release();
 #ifdef CROSS_MEMORY_PROFILE
 	MemoryManager::Instance()->Dump();

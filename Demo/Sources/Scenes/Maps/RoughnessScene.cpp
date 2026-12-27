@@ -42,8 +42,8 @@ void RoughnessScene::Start(){
 }
 
 void RoughnessScene::Stop(){
-	delete material;
-	delete shader;
+	DESTROY(material);
+	DESTROY(shader);
 	DemoScene::Stop();
 }
 

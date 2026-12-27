@@ -317,10 +317,10 @@ int main(int c, char **args) {
 
     glfwTerminate();
 
-    delete game;
-    delete gfxGL;
-    delete audio;
-    delete cross::os;
+    DESTROY(game);
+    DESTROY(gfxGL);
+    DESTROY(audio);
+    DESTROY(cross::os);
 	cross::Debugger::Release();
 	
 #ifdef CROSS_MEMORY_PROFILE

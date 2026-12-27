@@ -40,8 +40,8 @@ void SpecularScene::Start() {
 }
 
 void SpecularScene::Stop() {
-	delete material;
-	delete shader;
+	DESTROY(material);
+	DESTROY(shader);
 	DemoScene::Stop();
 }
 

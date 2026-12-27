@@ -48,8 +48,8 @@ void SpotLightScene::Start(){
 }
 
 void SpotLightScene::Stop(){
-	delete material;
-	delete shader;
-	delete cube;
+	DESTROY(material);
+	DESTROY(shader);
+	DESTROY(cube);
 	DemoScene::Stop();
 }

@@ -23,9 +23,9 @@ ShaderVisualBox::ShaderVisualBox(FilesView* filesView) {
 
 ShaderVisualBox::~ShaderVisualBox() {
 	files_view->FileSelected.Disconnect(this, &ShaderVisualBox::OnFileSelected);
-	delete shader;
-	delete vertex_file_selector;
-	delete fragment_file_selector;
+	DESTROY(shader);
+	DESTROY(vertex_file_selector);
+	DESTROY(fragment_file_selector);
 }
 
 void ShaderVisualBox::Update() {
@@ -156,7 +156,7 @@ void ShaderVisualBox::Update() {
 }
 
 void ShaderVisualBox::OnFileSelected(const String& filename) {
-	delete shader;
+	DESTROY(shader);
 	if(File::ExtensionFromFile(filename) == "sha") {
 		shader_filename = filename;
 		shader = gfx->LoadShader(filename);

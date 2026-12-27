@@ -22,7 +22,7 @@ Mesh::Mesh(const String& modelFile, const String& groupID) :
 }
 
 Mesh::~Mesh() {
-	delete vertex_buffer;
+	DESTROY(vertex_buffer);
 	if(original && video_initialized) {
 		SAFE(glDeleteBuffers(1, (GLuint*)&VBO));
 		SAFE(glDeleteBuffers(1, (GLuint*)&EBO));

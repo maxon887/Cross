@@ -45,8 +45,8 @@ void NormalScene::Start(){
 }
 
 void NormalScene::Stop(){
-	delete material;
-	delete shader;
+	DESTROY(material);
+	DESTROY(shader);
 	DemoScene::Stop();
 }
 

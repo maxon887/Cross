@@ -120,6 +120,6 @@ void Function<Ret(Input...)>::Init(const Lambda& other) {
 	};
 
 	deleter = [](void* lamb) {
-		delete (Lambda*)lamb;
+		DESTROY((Lambda*)lamb);
 	};
 }

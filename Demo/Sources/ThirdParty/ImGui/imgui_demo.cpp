@@ -8381,7 +8381,7 @@ void ImGui::LoadStyle()
 		File* file = cross::os->LoadDataFile("Style.ui");
 		ImVec4* colors = ImGui::GetStyle().Colors;
 		memcpy(colors, file->data, (Size)file->size);
-		delete file;
+		DESTROY(file);
 		
 	}
 }

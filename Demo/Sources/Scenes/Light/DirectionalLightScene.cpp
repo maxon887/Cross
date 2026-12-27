@@ -42,8 +42,8 @@ void DirectionalLightScene::Start(){
 }
 
 void DirectionalLightScene::Stop(){
-	delete cube;
-	delete material;
-	delete shader;
+	DESTROY(cube);
+	DESTROY(material);
+	DESTROY(shader);
 	DemoScene::Stop();
 }

@@ -36,10 +36,10 @@ Skybox::Skybox(Cubemap* cubemap) :
 }
 
 Skybox::~Skybox() {
-	delete cubemap;
-	delete shader;
-	delete material;
-	delete box;
+	DESTROY(cubemap);
+	DESTROY(shader);
+	DESTROY(material);
+	DESTROY(box);
 }
 
 void Skybox::Draw() {

@@ -21,7 +21,7 @@ public:
 		other.data = nullptr;
 	}
 	~Hard() {
-		delete data;
+		DESTROY(data);
 	}
 
 	void Set(const char* info) {

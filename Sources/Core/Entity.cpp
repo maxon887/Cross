@@ -11,10 +11,10 @@ Entity::Entity(String name) :
 
 Entity::~Entity() {
 	for(auto const& [id, component] : components) {
-		delete component;
+		DESTROY(component);
 	}
 	for(const Entity* c : children) {
-		delete c;
+		DESTROY(c);
 	}
 	children.clear();
 }
@@ -52,7 +52,7 @@ void Entity::AddComponent(Component* component) {
 	const U64 hash = typeid(*component).hash_code();
 	if(components.find(hash) != components.end()) {
 		CROSS_ASSERT(false, "Entity already have same component '#'", component->GetName());
-		delete component;
+		DESTROY(component);
 		return;
 	}
 	component->entity = this;
@@ -89,7 +89,7 @@ void Entity::AddChild(Entity* child) {
 
 void Entity::RemoveChildren() {
 	for(const Entity* c : children) {
-		delete c;
+		DESTROY(c);
 	}
 	children.clear();
 }

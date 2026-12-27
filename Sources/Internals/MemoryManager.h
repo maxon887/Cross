@@ -11,15 +11,22 @@ void StaticFree(void* pointer);
 #ifdef CROSS_MEMORY_PROFILE
 
 #define CREATE new(__FILE__, __LINE__)
+#define DESTROY(x) cross::Destroy(x)
 
 void* operator new(size_t size, const char* filename, cross::U64 line);
 void* operator new[](size_t size, const char* filename, cross::U64 line);
-void operator delete(void* p) noexcept;
-void operator delete[](void* p) noexcept;
 void operator delete(void* p, const char* filename, cross::U64 line);
 void operator delete[](void* p, const char* filename, cross::U64 line);
 
 namespace cross{
+
+template<class T>
+void Destroy(const T* p) {
+	if(p) {
+		p->~T();
+		MemoryManager::Instance()->Free((void*)p);
+	}
+}
 
 class MemoryManager {
 public:
@@ -34,26 +41,32 @@ public:
 	U64 AllocatedMemory() const;
 
 private:
-	struct MemoryObject {
-		void* address;
-		U64 size;
-		const char* filename;
-		U64 line;
+	struct Header {
+		Header* next = nullptr;
+		Header* prev = nullptr;
+		U64 size = 0;
+		const char* filename = nullptr;
+		U64 line = 0;
+
+		Header(U64 size, const char* filename, U64 line) {
+			this->size = size;
+			this->filename = filename;
+			this->line = line;
+			this->next = nullptr;
+		}
 	};
 
 	static const U64 check_code;
 	static MemoryManager instance;
 
-	U64 object_count;
-	U64 capacity;
-	MemoryObject* alloc_objects;
+	Header* first = nullptr;
+	Header* last = nullptr;
 
 	MemoryManager();
 	~MemoryManager();
 
 	void SanityCheck();
-	bool CheckObjectCorruption(const MemoryObject& memoryObject);
-	MemoryObject* FindObject(void* address);
+	bool CheckObjectCorruption(Header* header);
 	void Log(const char* msg, ...);
 };
 
@@ -61,4 +74,5 @@ private:
 
 #else
 #define CREATE new
+#define DESTROY(x) delete x
 #endif

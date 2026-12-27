@@ -26,8 +26,8 @@ void SkyboxScene::Start() {
 }
 
 void SkyboxScene::Stop() {
-	delete skybox;
-	delete material;
+	DESTROY(skybox);
+	DESTROY(material);
 	DemoScene::Stop();
 }
 

@@ -30,7 +30,7 @@ void TriangleScene::Start(){
 	triangle->SetMaterial(material);
 	triangle->EnableFaceCulling(false);
 	
-	delete vertexBuffer;
+	DESTROY(vertexBuffer);
 
 	Entity* entity = CREATE Entity("Triangle");
 	entity->AddComponent(CREATE Transform());

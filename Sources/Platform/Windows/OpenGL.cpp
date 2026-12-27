@@ -102,10 +102,10 @@ int OpenGL_Main() {
 
 	input->KeyReleased.Disconnect(winSys, &WINSystem::KeyReleasedHandle);
 
-	delete gfxGL;
-	delete game;
-	delete audio;
-	delete os;
+	DESTROY(gfxGL);
+	DESTROY(game);
+	DESTROY(audio);
+	DESTROY(os);
 	Debugger::Release();
 #ifdef CROSS_MEMORY_PROFILE
 	MemoryManager::Instance()->Dump();

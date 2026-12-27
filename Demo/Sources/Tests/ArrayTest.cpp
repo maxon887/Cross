@@ -357,7 +357,7 @@ void ArrayTest::Start() {
 }
 
 void ArrayTest::Stop() {
-	delete view;
+	DESTROY(view);
 }
 
 void ArrayTest::Update(float sec) {

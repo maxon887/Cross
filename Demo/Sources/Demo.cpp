@@ -324,13 +324,13 @@ void Demo::Stop() {
 	input->CharEnter.Disconnect(this, &Demo::CharEnter);
 	input->Scroll.Disconnect(this, &Demo::WheelRoll);
 
-	delete launch_view;
-	delete menu;
-	delete auto_tests;
+	DESTROY(launch_view);
+	DESTROY(menu);
+	DESTROY(auto_tests);
 	SAFE(glDeleteBuffers(1, &vertex_buffer));
 	SAFE(glDeleteBuffers(1, &index_buffer));
-	delete font_texture;
-	delete ui_shader;
+	DESTROY(font_texture);
+	DESTROY(ui_shader);
 	Game::Stop();
 }
 
@@ -398,7 +398,7 @@ bool Demo::LoadScene(const String &filename) {
 		return true;
 	} else {
 		scene_loaded_start = 0;
-		delete scene;
+		DESTROY(scene);
 		return false;
 	}
 }

@@ -177,7 +177,7 @@ void FilesView::FileDoubleClicked(const String& filename) {
 	if(extension == "scn") {
 		Scene* scene = CREATE DemoScene();
 		if(!scene->Load(filename)) {
-			delete scene;
+			DESTROY(scene);
 		} else {
 			game->SetScreen(scene);
 		}
@@ -341,7 +341,7 @@ void FilesView::ContextMenu() {
 
 			Shader* shader = gfx->shader_factory->Create(selectedShaderClass);
 			shader->Save(os->AssetsPath() + current_path, selectedShaderClass);
-			delete shader;
+			DESTROY(shader);
 
 			Refresh();
 			ImGui::CloseCurrentPopup();
@@ -376,7 +376,7 @@ void FilesView::ContextMenu() {
 						
 			Material* material = CREATE Material();
 			material->Save(os->AssetsPath() + current_path);
-			delete material;
+			DESTROY(material);
 
 			Refresh();
 			ImGui::CloseCurrentPopup();

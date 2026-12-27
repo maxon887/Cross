@@ -37,8 +37,8 @@ void NakedScene::Start() {
 }
 
 void NakedScene::Stop() {
-	delete material;
-	delete shader;
+	DESTROY(material);
+	DESTROY(shader);
 	DemoScene::Stop();
 }
 

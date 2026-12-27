@@ -42,7 +42,7 @@ bool Material::Load(const String& inFilename, Scene* scene) {
 	CROSS_RETURN(xmlFile, false, "Can't load material file:\n#", filename);
 	XMLDocument doc;
 	XMLError error = doc.Parse((const char*)xmlFile->data, (Size)xmlFile->size);
-	delete xmlFile;
+	DESTROY(xmlFile);
 	CROSS_RETURN(error == XML_SUCCESS, false, "Can't parse material xml file");
 
 	XMLElement* materialXML = doc.FirstChildElement("Material");
@@ -53,7 +53,7 @@ bool Material::Load(const String& inFilename, Scene* scene) {
 		if(scene) {
 			shader = scene->GetShader(shaderfilename);
 		} else {
-			delete shader;
+			DESTROY(shader);
 			shader = gfx->LoadShader(shaderfilename);
 		}
 		Reset();

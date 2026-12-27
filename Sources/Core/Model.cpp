@@ -13,9 +13,9 @@
 using namespace cross;
 
 Model::~Model() {
-	delete hierarchy;
+	DESTROY(hierarchy);
 	for(std::pair<String, Mesh*> p : meshes) {
-		delete p.second;
+		DESTROY(p.second);
 	}
 }
 
@@ -43,7 +43,7 @@ bool Model::Load(const String& inFilename, bool calcTangents, bool initializeVid
 	File* file = os->LoadAssetFile(filename);
 	CROSS_RETURN(file, false, "Can not load model file: #", inFilename);
 	bool result = ProcessScene(root, file, calcTangents, filename);
-	delete file;
+	DESTROY(file);
 	return result;
 }
 
@@ -218,7 +218,7 @@ Mesh* Model::ProcessMesh(aiMesh* mesh, const String& filename, const String& gro
 	//we need to create 2 Meshes he one is for video data storage second is for hierarchy
 	Mesh* videoMesh = CREATE Mesh(filename, groupID);
 	videoMesh->PushData(vertexBuffer, indices);
-	delete vertexBuffer;
+	DESTROY(vertexBuffer);
 	if(initialize_video) {
 		videoMesh->InitializeVideoData();
 	}

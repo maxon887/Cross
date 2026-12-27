@@ -28,7 +28,7 @@ void GraphicsGL::CheckGLError(const char* file, U32 line) {
 			break;
 		}
 		CROSS_ASSERT(false, "Rendering error number: # in # : #", error, file, line);
-		delete[] error;
+		DESTROY(error);
 		err = glGetError();
 	}
 }

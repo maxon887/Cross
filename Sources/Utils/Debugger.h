@@ -30,9 +30,6 @@ private:
 	float update_time				= 0;
 	float update_sum				= 0;
 	int update_counter				= 0;
-
-	Debugger() = default;
-	~Debugger() = default;
 };
 	
 }

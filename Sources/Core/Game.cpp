@@ -37,11 +37,11 @@ Game::Game() {
 
 Game::~Game() {
 	os->LogIt("Game::~Game");
-	delete current_screen;
-	delete component_factory;
-	delete config;
-	delete input;
-	delete gfx;
+	DESTROY(current_screen);
+	DESTROY(component_factory);
+	DESTROY(config);
+	DESTROY(input);
+	DESTROY(gfx);
 }
 
 void Game::Start() {
@@ -149,7 +149,7 @@ void Game::LoadNextScreen() {
 
 	if(current_screen) {
 		current_screen->Stop();
-		delete current_screen;
+		DESTROY(current_screen);
 	}
 
 	current_screen = next_screen;

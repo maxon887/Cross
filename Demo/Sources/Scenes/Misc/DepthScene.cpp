@@ -30,9 +30,9 @@ void DepthScene::Start(){
 }
 
 void DepthScene::Stop(){
-	delete road_mat;
-	delete car_mat;
-	delete shader;
+	DESTROY(road_mat);
+	DESTROY(car_mat);
+	DESTROY(shader);
 	DemoScene::Stop();
 }
 

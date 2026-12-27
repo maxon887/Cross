@@ -215,12 +215,12 @@ void Shader::Compile() {
 	CROSS_FAIL(vertex_filename != "", "Can not compile shader without vertex file");
 	vertex_file = os->LoadAssetFile(vertex_filename);
 	vertex_shader = CompileShader(GL_VERTEX_SHADER, vertex_file);
-	delete vertex_file;
+	DESTROY(vertex_file);
 	vertex_file = nullptr;
 	CROSS_FAIL(fragment_filename != "", "Can not compile shader without fragment file");
 	fragment_file = os->LoadAssetFile(fragment_filename);
 	fragment_shader = CompileShader(GL_FRAGMENT_SHADER, fragment_file);
-	delete fragment_file;
+	DESTROY(fragment_file);
 	fragment_file = nullptr;
 	program = glCreateProgram();
 	CROSS_FAIL(vertex_shader && fragment_shader, "One or more of shaders files not compiled");
@@ -392,7 +392,7 @@ GLuint Shader::CompileShader(GLuint type, File* file) {
 			glGetShaderInfoLog(handle, len, &len, log);
 			log[len] = 0;
 			CROSS_ASSERT(false, "Shader compilation:\n#", log);
-			delete[] log;
+			DESTROY(log);
 		}
 #endif
 	}
@@ -425,6 +425,6 @@ void Shader::FreeResources() {
 	if(program) {
 		SAFE(glDeleteProgram(program));
 	}
-	delete vertex_file;
-	delete fragment_file;
+	DESTROY(vertex_file);
+	DESTROY(fragment_file);
 }

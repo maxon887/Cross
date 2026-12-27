@@ -13,8 +13,6 @@
 
 using namespace cross;
 
-#define START_MEMORY_OBJECTS_ARRAY_CAPACITY 100
-
 #ifdef WIN
 #   include "Windows.h"
 #endif
@@ -27,14 +25,6 @@ void* operator new(size_t size, const char* filename, U64 line) {
 
 void* operator new[](size_t size, const char* filename, U64 line) {
 	return MemoryManager::Instance()->Alloc(size, filename, line);
-}
-
-void operator delete(void* p) noexcept {
-	MemoryManager::Instance()->Free(p);
-}
-
-void operator delete[](void* p) noexcept {
-	MemoryManager::Instance()->Free(p);
 }
 
 void operator delete(void* p, const char* filename, cross::U64 line) {
@@ -54,62 +44,71 @@ MemoryManager* MemoryManager::Instance() {
 	return &instance;
 }
 
-MemoryManager::MemoryManager():
-	object_count(0)
-{
-	capacity = START_MEMORY_OBJECTS_ARRAY_CAPACITY;
-	alloc_objects = (MemoryObject*)malloc(sizeof(MemoryObject) * (Size)capacity);
-}
+MemoryManager::MemoryManager() { }
 
 MemoryManager::~MemoryManager() {
-	free(alloc_objects);
 	dead = true;
 }
 
 void* MemoryManager::Alloc(U64 size, const char* filename, U64 line) {
 	if(!dead) {
 		mut.lock();
-		if(object_count > capacity - 1) {
-			capacity *= 2;
-			alloc_objects = (MemoryObject*)realloc(alloc_objects, sizeof(MemoryObject) * (Size)capacity);
+		
+		Header* header = (Header*)malloc(sizeof(Header) + size + sizeof(check_code));
+		header = new (header) Header(size, filename, line);
+		if(!first) {
+			first = header;
+			last = header;
+		} else {
+			header->prev = last;
+			last->next = header;
+			last = header;
 		}
 
-		alloc_objects[object_count].address = malloc((Size)(size + 4));
-		alloc_objects[object_count].filename = filename;
-		alloc_objects[object_count].line = line;
-		alloc_objects[object_count].size = size;
-
-		char* temp = (char*)alloc_objects[object_count].address;
-		temp += size;
-		memcpy(temp, &check_code, 4);
+		memcpy((char*)header + sizeof(Header) + size, &check_code, 4);
 
 		mut.unlock();
-		return alloc_objects[object_count++].address;
+		return header + 1;
 	} else {
 		return malloc((Size)size);
 	}
 }
 
-void* MemoryManager::ReAlloc(void* pointer, U64 size, const char* filename, U64 line) {
+void* MemoryManager::ReAlloc(void* address, U64 size, const char* filename, U64 line) {
 	if(!dead) {
 		mut.lock();
-
-		MemoryObject* obj = FindObject(pointer);
-		if(!obj)
-		{
-			Log("Can not find memory object");
-			assert(false);//we also could rearrange new block of memory
+		if(address == nullptr) {
+			mut.unlock();
+			return realloc(address, (Size)size);
 		}
-		CheckObjectCorruption(*obj);
-		obj->address = realloc(pointer, (Size)(size + 4));
-		obj->filename = filename;
-		obj->size = size;
+		Header* header = (Header*)address - 1;
+		Header* oldHeader = header;
+		CheckObjectCorruption(header);
+		Header headerCopy = *header;
+		header = (Header*)realloc(header, sizeof(Header) + size + sizeof(check_code));
+		if(first == oldHeader) {
+			first = header;
+		}
+		if(last == oldHeader) {
+			last = header;
+		}
+		*header = headerCopy;
+		header->size = size;
+		header->filename = filename;
+		header->line = line;
 
-		memcpy((char*)obj->address + size, &check_code, 4);
+		if(headerCopy.next) {
+			headerCopy.next->prev = header;
+		}
+		if(headerCopy.prev) {
+			headerCopy.prev->next = header;
+		}
+		memcpy((char*)header + sizeof(Header) + size, &check_code, 4);
+
 		mut.unlock();
-		return obj->address;
+		return header + 1;
 	} else {
-		return realloc(pointer, (Size)size);
+		return realloc(address, (Size)size);
 	}
 }
 
@@ -120,19 +119,22 @@ void MemoryManager::Free(void* address) {
 			mut.unlock();
 			return;
 		}
-		for(U64 i = 0; i < object_count; i++) {
-			if(alloc_objects[i].address == address) {
-				CheckObjectCorruption(alloc_objects[i]);
-				free(address);
-				if(i != object_count - 1) {
-					memcpy(alloc_objects + i, alloc_objects + object_count - 1, sizeof(MemoryObject));
-				}
-				object_count--;
-				mut.unlock();
-				return;
-			}
+		Header* header = (Header*)address - 1;
+		CheckObjectCorruption(header);
+		if(header == first) {
+			first = header->next;
 		}
-		free(address);
+		if(header == last) {
+			last = header->prev;
+		}
+		if(header->prev) {
+			header->prev->next = header->next;
+		}
+		if(header->next) {
+			header->next->prev = header->prev;
+		}
+
+		free(header);
 		mut.unlock();
 	} else {
 		free(address);
@@ -142,14 +144,15 @@ void MemoryManager::Free(void* address) {
 void MemoryManager::Dump() {
 	SanityCheck();
 	U64 totalBytes = 0;
-	for(U64 i = 0; i < object_count; i++) {
-		Log("%4llu. 0x%08X: %llu bytes(%s: %llu)\n",
-			i,
-			(U64)alloc_objects[i].address,
-			alloc_objects[i].size,
-			alloc_objects[i].filename,
-			alloc_objects[i].line);
-		totalBytes += alloc_objects[i].size;
+	Header* iter = first;
+	while(iter != nullptr) {
+		Log("0x%08X: %llu bytes(%s: %llu)\n",
+			(U64)(iter + 1),
+			iter->size,
+			iter->filename,
+			iter->line);
+		totalBytes += iter->size;
+		iter = iter->next;
 	}
 	if(totalBytes != 0) {
 		Log("Memory leak detected. Total - %llu bytes\n", totalBytes);
@@ -160,19 +163,23 @@ void MemoryManager::Dump() {
 }
 
 U64 MemoryManager::AllocatedMemory() const {
-	U64 size = 0;
-	for(U64 i = 0; i < object_count; i++) {
-		size += alloc_objects[i].size;
+	U64 totalBytes = 0;
+	Header* iter = first;
+	while(iter != nullptr) {
+		totalBytes += iter->size;
+		iter = iter->next;
 	}
-	return size;
+	return totalBytes;
 }
 
 void MemoryManager::SanityCheck() {
 	U64 count = 0;
-	for(U64 i = 0; i < object_count; ++i) {
-		if(!CheckObjectCorruption(alloc_objects[i])) {
+	Header* iter = first;
+	while(iter != nullptr) {
+		if(!CheckObjectCorruption(iter)) {
 			count++;
 		}
+		iter = iter->next;
 	}
 	if(count != 0) {
 		Log("Sanity Check failed\nTotal: %d corrupted buffers\n", count);
@@ -180,28 +187,18 @@ void MemoryManager::SanityCheck() {
 	}
 }
 
-bool MemoryManager::CheckObjectCorruption(const MemoryManager::MemoryObject& memoryObject) {
-	char* address = (char*)memoryObject.address + memoryObject.size;
-	if(memcmp(address, &check_code, 4) != 0) {
+bool MemoryManager::CheckObjectCorruption(Header* header) {
+	if(memcmp((char*)header + sizeof(Header) + header->size, &check_code, 4) != 0) {
 		Log("Memory corrupted at %08llX: %d bytes(%s: %d)\n",
-			(U64)memoryObject.address,
-			memoryObject.size,
-			memoryObject.filename,
-			memoryObject.line);
+			(U64)(header + 1),
+			header->size,
+			header->filename,
+			header->line);
 		assert(false);
 		return false;
 	} else {
 		return true;
 	}
-}
-
-MemoryManager::MemoryObject* MemoryManager::FindObject(void* address) {
-	for(U64 i = 0; i < object_count; ++i) {
-		if(alloc_objects[i].address == address) {
-			return &alloc_objects[i];
-		}
-	}
-	return nullptr;
 }
 
 void MemoryManager::Log(const char* msg, ...) {

@@ -71,7 +71,7 @@ Byte* Texture::LoadRawData(const String& filename, int& width, int& height, int&
 	File* textureFile = os->LoadAssetFile(filename);
 	CROSS_RETURN(textureFile, nullptr, "Can not load raw texture. File not found");
 	Byte* image = stbi_load_from_memory(textureFile->data, (int)textureFile->size, &width, &height, &channels, 0);
-	delete textureFile;
+	DESTROY(textureFile);
 	CROSS_RETURN(image, nullptr, "SOL can't convert file: #\n Reason: #", filename, stbi_failure_reason());
 	int newWidth = 1;
 	int newHeight = 1;
@@ -292,7 +292,7 @@ void Texture::LoadKTX(const String& filename, Texture::Filter filter) {
 		offset += imageSize;
 		AddMipmapLevel(i, imageSize, imageData, mipmapW, mipmapH, Texture::Compression::ETC1);
 	}
-	delete[] imageData;
+	DESTROY(imageData);
 }
 
 void Texture::Create(U32 channels, U32 width, U32 height, Texture::Filter filter) {

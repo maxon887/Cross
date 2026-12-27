@@ -413,7 +413,7 @@ void StringTest::Start() {
 }
 
 void StringTest::Stop() {
-	delete view;
+	DESTROY(view);
 }
 
 void StringTest::Update(float sec) {

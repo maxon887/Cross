@@ -38,8 +38,8 @@ void DiffuseScene::Start(){
 }
 
 void DiffuseScene::Stop(){
-	delete material;
-	delete shader;
+	DESTROY(material);
+	DESTROY(shader);
 	DemoScene::Stop();
 }
 

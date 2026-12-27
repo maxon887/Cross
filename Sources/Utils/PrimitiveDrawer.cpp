@@ -129,7 +129,7 @@ void PrimitiveDrawer::DrawCircle(const Vector2D& center, float radius, Color& co
 	} else {
 		SAFE(glDrawArrays(GL_LINE_LOOP, 2, vertexCount - 2));
 	}
-	delete[] buffer;
+	DESTROY(buffer);
 }
 
 void PrimitiveDrawer::DrawLine(const Vector3D& p1, const Vector3D& p2, Color& c) {

@@ -29,9 +29,9 @@ void DemoScene::Start() {
 }
 
 void DemoScene::Stop() {
-	delete arrow_mat;
+	DESTROY(arrow_mat);
 	if(arrow && arrow->GetParent() == nullptr) {
-		delete arrow;
+		DESTROY(arrow);
 	}
 
 	os->OrientationChanged.Disconnect(this, &DemoScene::OnOrientationChanged);
