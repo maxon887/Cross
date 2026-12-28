@@ -27,8 +27,9 @@ void Camera::Deactivate() {
 	}
 }
 
-void Camera::Update(float sec){
+void Camera::Update(float sec) {
 	RecalcView();
+	RecalcViewProjection();
 }
 
 Component* Camera::Clone() const {
@@ -47,11 +48,16 @@ const Matrix& Camera::GetProjectionMatrix() const {
 	return projection;
 }
 
-void Camera::UpdateProjectionMatrix() {
-	projection = Matrix::CreatePerspectiveProjection(45.f, os->GetAspectRatio(), 0.1f, view_distance);
+const Matrix& Camera::GetViewProjectionMatrix() const {
+	return view_projection;
 }
 
-void Camera::RecalcView(){
+void Camera::UpdateProjectionMatrix() {
+	projection = Matrix::CreatePerspectiveProjection(45.f, os->GetAspectRatio(), 0.1f, view_distance);
+	RecalcViewProjection();
+}
+
+void Camera::RecalcView() {
 	view = Matrix::Identity;
 	Vector3D direction = GetTransform()->GetDirection();
 	view.m[2][0] = -direction.x;
@@ -73,4 +79,8 @@ void Camera::RecalcView(){
 	posMatrix.m[2][3] = -position.z;
 
 	view = view * posMatrix;
+}
+
+void Camera::RecalcViewProjection() {
+	view_projection = projection * view;
 }

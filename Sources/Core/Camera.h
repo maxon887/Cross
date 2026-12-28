@@ -25,6 +25,8 @@ public:
 	const Matrix& GetViewMatrix() const;
 	/* Returns Camera's projection Matrix. Must be setup first */
 	const Matrix& GetProjectionMatrix() const;
+	/* Returns cached multiplication of projection * view matrices */
+	const Matrix& GetViewProjectionMatrix() const;
 	/* Recalculate projection matrix based new values */
 	void UpdateProjectionMatrix();
 
@@ -33,8 +35,10 @@ protected:
 
 	Matrix view						= Matrix::Identity;
 	Matrix projection				= Matrix::Identity;
+	Matrix view_projection			= Matrix::Identity;
 
 	void RecalcView();
+	void RecalcViewProjection();
 };
 
 }
