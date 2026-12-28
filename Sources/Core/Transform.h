@@ -62,9 +62,9 @@ public:
 	void SetDirection(const Vector3D& direction);
 
 	/* Returns object models Matrix. Usually need for shader calculation */
-	Matrix& GetModelMatrix();
+	const Matrix& GetModelMatrix();
 	/* Returns world transform Matrix. Not fast and save function (all parents matrices must be multiplied and must exist) */
-	Matrix GetWorldMatrix();
+	const Matrix& GetWorldMatrix();
 
 protected:
 	Property<Vector3D> position		= Property<Vector3D>(this, "Position", Vector3D::Zero);
@@ -73,8 +73,11 @@ protected:
 
 	Matrix model		= Matrix::Identity;
 	bool recalc_model	= true;
+	Matrix world		= Matrix::Identity;
+	bool recalc_world	= true;
 
 	void ValueChanged();
+	void InvalidateWorldMatrix();
 };
 
 }

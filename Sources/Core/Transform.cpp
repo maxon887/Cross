@@ -29,6 +29,7 @@ Component* Transform::Clone() const {
 	result->scale = this->scale;
 	result->rotation = this->rotation;
 	result->recalc_model = true;
+	result->recalc_world = true;
 	return result;
 }
 
@@ -37,11 +38,11 @@ Vector3D Transform::GetPosition() const {
 }
 
 Vector3D Transform::GetWorldPosition() {
-	Matrix world = GetWorldMatrix();
+	const Matrix& worldMat = GetWorldMatrix();
 	Vector3D pos;
-	pos.x = world.m[0][3];
-	pos.y = world.m[1][3];
-	pos.z = world.m[2][3];
+	pos.x = worldMat.m[0][3];
+	pos.y = worldMat.m[1][3];
+	pos.z = worldMat.m[2][3];
 	return pos;
 }
 
@@ -122,8 +123,8 @@ Vector3D Transform::GetDirection() const {
 }
 
 Vector3D Transform::GetWorldDirection() {
-	Matrix world = GetWorldMatrix();
-	return world.GetRotation() * Vector3D::Forward;
+	const Matrix& worldMat = GetWorldMatrix();
+	return worldMat.GetRotation() * Vector3D::Forward;
 }
 
 Vector3D Transform::GetForward() const {
@@ -143,7 +144,7 @@ void Transform::SetDirection(const Vector3D& direction) {
 	LookAt(lookAt);
 }
 
-Matrix& Transform::GetModelMatrix() {
+const Matrix& Transform::GetModelMatrix() {
 	if(recalc_model) {
 		Matrix translate = Matrix::Identity;
 		translate.SetTranslation(position);
@@ -155,15 +156,33 @@ Matrix& Transform::GetModelMatrix() {
 	return model;
 }
 
-Matrix Transform::GetWorldMatrix() {
-	Entity* parent = GetEntity()->GetParent();
-	if(parent) {
-		return parent->GetComponent<Transform>()->GetWorldMatrix() * GetTransform()->GetModelMatrix();
-	} else {
-		return GetTransform()->GetModelMatrix();
+const Matrix& Transform::GetWorldMatrix() {
+	if(recalc_world) {
+		Entity* parent = GetEntity()->GetParent();
+		if(parent) {
+			world = parent->GetComponent<Transform>()->GetWorldMatrix() * GetModelMatrix();
+		} else {
+			world = GetModelMatrix();
+		}
+		recalc_world = false;
 	}
+	return world;
 }
 
 void Transform::ValueChanged() {
 	recalc_model = true;
+	InvalidateWorldMatrix();
+}
+
+void Transform::InvalidateWorldMatrix() {
+	if(recalc_world) {
+		return;
+	}
+	recalc_world = true;
+	for(Entity* child : GetEntity()->GetChildren()) {
+		Transform* childTransform = child->GetComponent<Transform>();
+		if(childTransform) {
+			childTransform->InvalidateWorldMatrix();
+		}
+	}
 }
