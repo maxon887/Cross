@@ -53,6 +53,7 @@ private:
 
 	Header* first = nullptr;
 	Header* last = nullptr;
+	U64 total_allocated_bytes = 0;
 
 	MemoryManager();
 	~MemoryManager();

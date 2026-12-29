@@ -53,7 +53,7 @@ MemoryManager::~MemoryManager() {
 void* MemoryManager::Alloc(U64 size, const char* filename, U64 line) {
 	if(!dead) {
 		mut.lock();
-		
+		total_allocated_bytes += size;
 		Header* header = (Header*)malloc(sizeof(Header) + size + sizeof(check_code));
 		header = new (header) Header(size, filename, line);
 		if(!first) {
@@ -84,6 +84,7 @@ void* MemoryManager::ReAlloc(void* address, U64 size, const char* filename, U64 
 		Header* header = (Header*)address - 1;
 		Header* oldHeader = header;
 		CheckObjectCorruption(header);
+		total_allocated_bytes = total_allocated_bytes - header->size + size;
 		Header headerCopy = *header;
 		header = (Header*)realloc(header, sizeof(Header) + size + sizeof(check_code));
 		if(first == oldHeader) {
@@ -121,6 +122,7 @@ void MemoryManager::Free(void* address) {
 		}
 		Header* header = (Header*)address - 1;
 		CheckObjectCorruption(header);
+		total_allocated_bytes -= header->size;
 		if(header == first) {
 			first = header->next;
 		}
@@ -154,6 +156,7 @@ void MemoryManager::Dump() {
 		totalBytes += iter->size;
 		iter = iter->next;
 	}
+	assert(totalBytes == total_allocated_bytes);
 	if(totalBytes != 0) {
 		Log("Memory leak detected. Total - %llu bytes\n", totalBytes);
 		assert(false);
@@ -163,13 +166,7 @@ void MemoryManager::Dump() {
 }
 
 U64 MemoryManager::AllocatedMemory() const {
-	U64 totalBytes = 0;
-	Header* iter = first;
-	while(iter != nullptr) {
-		totalBytes += iter->size;
-		iter = iter->next;
-	}
-	return totalBytes;
+	return total_allocated_bytes;
 }
 
 void MemoryManager::SanityCheck() {
