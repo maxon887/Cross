@@ -11,7 +11,9 @@ public:
 	PropertiesView(FilesView* fv);
 	~PropertiesView() override;
 
+	void PreUpdate() override;
 	void Update(float sec) override;
+	void PostUpdate() override;
 
 	DockPosition GetDefaultDockPosition() const override { return DockPosition::RIGHT; }
 

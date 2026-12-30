@@ -4,6 +4,8 @@
 #include "Component.h"
 #include "Mesh.h"
 #include "Demo.h"
+#include "UI/MenuBar.h"
+#include "System.h"
 #include "Base/Factory.h"
 
 #include "ThirdParty/ImGui/imgui.h"
@@ -19,7 +21,22 @@ ComponentsView::~ComponentsView() {
 	scene_view->EntitySelected.Disconnect(&mesh_box, &MeshVisualBox::EntitySelected);
 }
 
+void ComponentsView::PreUpdate() {
+	if(os->IsMobile()) {
+		ImGui::PushFont(demo->big_font);
+		ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, 0.f);
+		ImGui::SetNextWindowSize(ImVec2((float)os->GetWindowWidth(), (float)os->GetWindowHeight() - demo->GetMenuBar()->GetHeight()));
+		ImGui::SetNextWindowPos(ImVec2(0, demo->GetMenuBar()->GetHeight()));
+		SetFlags(	ImGuiWindowFlags_NoCollapse |
+					ImGuiWindowFlags_NoMove |
+					ImGuiWindowFlags_NoResize);
+	}
+}
+
 void ComponentsView::Update(float sec) {
+	if(os->IsMobile()) {
+		ImGui::PushFont(demo->small_font);
+	}
 	Entity* entity = scene_view->GetSelectedEntity();
 	if(entity) {
 		for(Component* component : entity->GetComponents()) {
@@ -73,6 +90,16 @@ void ComponentsView::Update(float sec) {
 	}
 
 	ContextMenu(entity);
+	if(os->IsMobile()) {
+		ImGui::PopFont();
+	}
+}
+
+void ComponentsView::PostUpdate() {
+	if(os->IsMobile()) {
+		ImGui::PopStyleVar();
+		ImGui::PopFont();
+	}
 }
 
 void ComponentsView::ShowProperty(BaseProperty* baseProperty) const {
