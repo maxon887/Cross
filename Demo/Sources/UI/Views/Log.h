@@ -12,6 +12,7 @@ public:
 
 	void PreUpdate() override;
 	void Update(float sec) override;
+	void PostUpdate() override;
 
 private:
 	ImGuiTextFilter     filter;

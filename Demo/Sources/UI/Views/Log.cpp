@@ -1,11 +1,26 @@
 #include "Log.h"
+#include "Demo.h"
+#include "UI/MenuBar.h"
 #include "System.h"
 
 void Log::PreUpdate() {
-	ImGui::SetNextWindowSize(ImVec2(500, 400), ImGuiCond_FirstUseEver);
+	if(!os->IsMobile()) {
+		ImGui::SetNextWindowSize(ImVec2(500, 400), ImGuiCond_FirstUseEver);
+	} else {
+		ImGui::PushFont(demo->big_font);
+		ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, 0.f);
+		ImGui::SetNextWindowSize(ImVec2((float)os->GetWindowWidth(), (float)os->GetWindowHeight() - demo->GetMenuBar()->GetHeight()));
+		ImGui::SetNextWindowPos(ImVec2(0, demo->GetMenuBar()->GetHeight()));
+		SetFlags(	ImGuiWindowFlags_NoCollapse |
+					ImGuiWindowFlags_NoMove |
+					ImGuiWindowFlags_NoResize);
+	}
 }
 
 void Log::Update(float sec) {
+	if(os->IsMobile()) {
+		ImGui::PushFont(demo->small_font);
+	}
 	if(ImGui::Button("Clear")) Clear();
 	ImGui::SameLine();
 	if(ImGui::Button("Copy")) {
@@ -45,6 +60,16 @@ void Log::Update(float sec) {
 	}
 	scroll_to_bottom = false;
 	ImGui::EndChild();
+	if(os->IsMobile()) {
+		ImGui::PopFont();
+	}
+}
+
+void Log::PostUpdate() {
+	if(os->IsMobile()) {
+		ImGui::PopStyleVar();
+		ImGui::PopFont();
+	}
 }
 
 void Log::Clear() {
