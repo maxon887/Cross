@@ -107,6 +107,22 @@ void AndroidSystem::RequestOrientation(Orientation orientation) {
     env->DeleteLocalRef(clazz);
 }
 
+bool AndroidSystem::Alert(const cross::String &message) {
+    JNIEnv* env = GetJNIEnv();
+    jclass clazz = env->GetObjectClass(cross_activity);
+    jmethodID methodID = env->GetMethodID(clazz, "Alert", "(Ljava/lang/String;)I");
+    int result = env->CallIntMethod(cross_activity, methodID, env->NewStringUTF(message));
+    env->DeleteLocalRef(clazz);
+    switch (result) {
+        case 0:
+            return false;
+        case 1:
+            return true;
+        default:
+            *((volatile unsigned int*)0) = 0xDEAD;
+    }
+}
+
 void AndroidSystem::Messagebox(const String& title, const String& message) {
     JNIEnv* env = GetJNIEnv();
     jclass clazz = env->GetObjectClass(cross_activity);

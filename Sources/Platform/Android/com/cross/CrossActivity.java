@@ -21,9 +21,11 @@ import android.view.WindowManager;
 import android.view.Window;
 import android.view.View;
 
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.atomic.AtomicInteger;
+
 public class CrossActivity extends Activity implements SurfaceHolder.Callback{
 	private static final String TAG 	= "CrossJava";
-	private final Object lock			= new Object();
 	private Cross cross 				= null;
 	private AssetManager asset_manager 	= null;
 
@@ -172,7 +174,8 @@ public class CrossActivity extends Activity implements SurfaceHolder.Callback{
 	public void MessageBox(String title, String msg) throws InterruptedException {
 		final String thrTitle = title;
 		final String thrMsg = msg;
-		Runnable AlertRunnable = new Runnable() {
+        final CountDownLatch latch = new CountDownLatch(1);
+		Runnable alertRunnable = new Runnable() {
 			@Override
 			public void run() {
 				AlertDialog.Builder builder = new AlertDialog.Builder(CrossActivity.this);
@@ -183,24 +186,66 @@ public class CrossActivity extends Activity implements SurfaceHolder.Callback{
 				builder.setPositiveButton("Ok",
 					new DialogInterface.OnClickListener() {
 						public void onClick(DialogInterface dialog, int which) {
-							synchronized (lock) {
-								lock.notify();
-							}
+                            latch.countDown();
 						}
 					});
 				builder.create().show();
 			}
 		};
 
-		if(Looper.getMainLooper().getThread() == Thread.currentThread()){
-			AlertRunnable.run();
+		if(Looper.getMainLooper().getThread() == Thread.currentThread()) {
+            alertRunnable.run();
 		} else {
-			synchronized (lock) {
-				runOnUiThread(AlertRunnable);
-				lock.wait();
-			}
+            runOnUiThread(alertRunnable);
+            latch.await();
 		}
 	}
+
+    public int Alert(String message) throws InterruptedException {
+        final String thrMessage = message;
+        //0 - continue, 1 - skip, 2 - break
+        final AtomicInteger result = new AtomicInteger(0);
+        final CountDownLatch latch = new CountDownLatch(1);
+        Runnable alertRunnable = new Runnable() {
+            @Override
+            public void run() {
+                AlertDialog.Builder builder = new AlertDialog.Builder(CrossActivity.this);
+                builder.setIcon(android.R.drawable.ic_dialog_alert);
+                builder.setMessage(thrMessage);
+                builder.setTitle("Something Went Wrong");
+                builder.setCancelable(false);
+                builder.setPositiveButton("Break",
+                        new DialogInterface.OnClickListener() {
+                            public void onClick(DialogInterface dialog, int which) {
+                                result.set(2);
+                                latch.countDown();
+                            }
+                        });
+                builder.setNeutralButton("Skip",
+                        new DialogInterface.OnClickListener() {
+                            public void onClick(DialogInterface dialog, int which) {
+                                result.set(1);
+                                latch.countDown();
+                            }
+                        });
+                builder.setNegativeButton("Continue",
+                        new DialogInterface.OnClickListener() {
+                            public void onClick(DialogInterface dialog, int which) {
+                                latch.countDown();
+                            }
+                        });
+                builder.create().show();
+            }
+        };
+        if(Looper.getMainLooper().getThread() == Thread.currentThread()) {
+            alertRunnable.run();
+            return 0;
+        } else {
+            runOnUiThread(alertRunnable);
+            latch.await();
+            return result.get();
+        }
+    }
 
     public void RequestOrientation(int o){
         switch (o){

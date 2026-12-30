@@ -30,7 +30,7 @@ namespace cross{
 class AndroidSystem : public System {
 public:
     AndroidSystem(JNIEnv* env, jobject crossActivity, AAssetManager* assManager, String dataPath);
-	~AndroidSystem();
+	~AndroidSystem() override;
 
 	void Log(const char* msg) override;
 	String AssetsPath() override;
@@ -42,6 +42,7 @@ public:
 	bool IsDirectoryExists(const String& dirname) override;
 	void PromptToExit() override;
 	void RequestOrientation(Orientation orientation) override;
+    bool Alert(const String& message) override;
 	void Messagebox(const String& title, const String& message) override;
 	bool IsMobile() override;
 	void Exit();
