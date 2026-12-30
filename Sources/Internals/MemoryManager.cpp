@@ -10,6 +10,7 @@
 #include <mutex>
 #include <cstring>
 #include <cassert>
+#include <new>
 
 using namespace cross;
 
