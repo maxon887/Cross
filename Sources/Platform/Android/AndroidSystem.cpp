@@ -61,6 +61,15 @@ File* AndroidSystem::LoadAssetFile(const String& filename) {
     return file;
 }
 
+bool AndroidSystem::IsAssetFileExists(const String& filename) {
+    AAsset* asset = AAssetManager_open(asset_manager, filename, AASSET_MODE_UNKNOWN);
+    if (asset) {
+        AAsset_close(asset);
+        return true;
+    }
+    return false;
+}
+
 bool AndroidSystem::IsDirectoryExists(const String& dirname) {
 	DIR* dir = opendir(dirname);
 	dirent* dr = nullptr;

@@ -39,6 +39,7 @@ public:
 	float GetScreenDPI() override;
 
 	File* LoadAssetFile(const String& filename) override;
+    bool IsAssetFileExists(const String& filename) override;
 	bool IsDirectoryExists(const String& dirname) override;
 	void PromptToExit() override;
 	void RequestOrientation(Orientation orientation) override;
