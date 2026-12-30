@@ -128,6 +128,7 @@ void Game::EngineUpdate() {
 		}
 		game->Update(secTime);
 		game->PostUpdate(secTime);
+		gfxGL->Update();
 
 		Debugger::Instance()->Update((float)updateTime);
 		U64 cpuTime = os->GetTime() - timestamp;

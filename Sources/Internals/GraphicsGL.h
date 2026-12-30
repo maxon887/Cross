@@ -41,13 +41,24 @@ public:
 	GraphicsGL();
 	~GraphicsGL();
 
+	void DrawCall(GLenum mode, GLsizei count, GLenum type, const void* indices);
+	U32 GetDrawCallsCount() const;
+	U32 GetPolycount() const;
+
 	const String& GetShaderVersion() const;
 
 	bool IsIntelRenderer() const;
+
+	void Update();
 	
 private:
 	String shader_version = "100";
 	bool is_intel_renderer = false;
+
+	U32 draw_call_counter = 0;
+	U32 current_draw_call_counter = 0;
+	U32 polycount = 0;
+	U32 current_polycount = 0;
 
 	void WindowResizeHandle(S32 width, S32 height);
 };

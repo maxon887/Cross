@@ -95,6 +95,22 @@ GraphicsGL::~GraphicsGL() {
 	os->WindowResized.Disconnect(this, &GraphicsGL::WindowResizeHandle);
 }
 
+void GraphicsGL::DrawCall(GLenum mode, GLsizei count, GLenum type, const void* indices) {
+	glDrawElements(mode, count, type, indices);
+	current_draw_call_counter++;
+	if(mode == GL_TRIANGLES) {
+		current_polycount += count / 3;
+	}
+}
+
+U32 GraphicsGL::GetDrawCallsCount() const {
+	return draw_call_counter;
+}
+
+U32 GraphicsGL::GetPolycount() const {
+	return polycount;
+}
+
 const String& GraphicsGL::GetShaderVersion() const {
 	return shader_version;
 }
@@ -105,4 +121,11 @@ void GraphicsGL::WindowResizeHandle(S32 width, S32 height) {
 
 bool GraphicsGL::IsIntelRenderer() const {
 	return is_intel_renderer;
+}
+
+void GraphicsGL::Update() {
+	draw_call_counter = current_draw_call_counter;
+	current_draw_call_counter = 0;
+	polycount = current_polycount;
+	current_polycount = 0;
 }

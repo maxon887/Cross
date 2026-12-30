@@ -2,6 +2,7 @@
 #include "Demo.h"
 #include "System.h"
 #include "Utils/Debugger.h"
+#include "Internals/GraphicsGL.h"
 
 #include "ThirdParty/ImGui/imgui.h"
 
@@ -16,4 +17,6 @@ void Stats::Update(float sec) {
 	U64 memory = MemoryManager::Instance()->AllocatedMemory();
 	ImGui::TextUnformatted("Memory Used - " + Demo::GetCompactSize(memory));
 #endif
+	ImGui::Text("Draw Calls - %d", gfxGL->GetDrawCallsCount());
+	ImGui::Text("Polycount - %d", gfxGL->GetPolycount());
 }
